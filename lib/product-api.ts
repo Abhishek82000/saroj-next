@@ -81,6 +81,8 @@ interface RawDetail {
   recently_viewed_ids: number[];
   category_rails: { id: number; name: string; slug: string; products: RawCard[] }[];
   handicraft_categories?: { id: number; name: string; slug: string; image: string | null }[];
+  /** The product's own category trail, parent first (absent until the backend ships it). */
+  breadcrumb?: { name: string; slug: string }[];
   shipping: { estimate: string; free_shipping_above: number | null; minimum: string | null };
 }
 
@@ -254,6 +256,7 @@ export async function getProductDetail(
     categoryRails: rails,
     handicraftCategories: (raw.handicraft_categories ?? [])
       .filter((c): c is { id: number; name: string; slug: string; image: string } => !!c.image),
+    categoryTrail: (raw.breadcrumb ?? []).filter((c) => c?.name && c?.slug),
     isFavorite: raw.is_favorite,
     requiresLogin: raw.requires_login,
     shipping: raw.shipping,

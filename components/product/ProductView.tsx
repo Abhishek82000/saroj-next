@@ -8,6 +8,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import { HandicraftFooter } from "@/components/shell/footerMode";
 import { productHref, WHOLESALE_BASE } from "@/lib/product-api";
 import { breadcrumbLd, faqLd, graph, productLd } from "@/lib/seo";
+import { categoryHref } from "@/lib/nav";
+import { wholesaleCategoryHref } from "@/lib/wholesale";
 import type { Product, ProductDetail } from "@/lib/types";
 
 /**
@@ -76,10 +78,16 @@ export default function ProductView({
 
       <JsonLd data={graph([
         productLd(p, detail),
+        /* Home › Shop/Wholesale › its category (parent first) › the product.
+           The category steps link to the same mode's listing as the page. */
         breadcrumbLd([
           { name: "Home", path: "/" },
           { name: wholesale ? "Wholesale" : "Shop", path: wholesale ? WHOLESALE_BASE : "/shop" },
-          { name: p.short, path: productHref(p.slug, wholesale) },
+          ...(detail?.categoryTrail ?? []).map((c) => ({
+            name: c.name,
+            path: wholesale ? wholesaleCategoryHref(c.slug) : categoryHref(c.slug),
+          })),
+          { name: p.name, path: productHref(p.slug, wholesale) },
         ]),
         faqLd(),
       ])} />

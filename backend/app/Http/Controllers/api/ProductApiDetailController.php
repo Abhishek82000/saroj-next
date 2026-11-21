@@ -212,6 +212,7 @@ class ProductApiDetailController extends Controller
                                         ->map(fn ($p) => $this->card($p, $wholesale))->values(),
                 'recently_viewed_ids' => $recentIds,
                 'category_rails'    => $this->categoryRails($wholesale),
+                'breadcrumb'        => $this->breadcrumb($product),
                 'handicraft_categories' => $this->handicraftCategories(),
                 'shipping'        => [
                     'estimate'            => '7-10 days',
@@ -435,6 +436,49 @@ class ProductApiDetailController extends Controller
             // The smallest wholesale order line, for wholesale cards (0 = the site default).
             'wh_min_qty' => $wholesale ? (float) ($p->product_wh_min_qty ?: 0) : 0,
         ];
+    }
+
+    /**
+     * The product's own category trail for the storefront's breadcrumb:
+     * [parent, subcategory] when it sits in an active subcategory, else
+     * [category]; [] when none of its categories is active. A product can be
+     * in several categories (product_category_id is a comma list), so the
+     * deepest one wins, then the first listed.
+     */
+    private function breadcrumb(ArProduct $product): array
+    {
+        $ids = array_values(array_filter(array_map('intval', explode(',', (string) $product->product_category_id))));
+        if (!$ids) {
+            return [];
+        }
+
+        $cats = ArCategory::whereIn('cat_id', $ids)
+            ->where('cat_status', 1)
+            ->where('cat_id', '!=', 65)
+            ->get(['cat_id', 'cat_name', 'cat_slug', 'cat_parent'])
+            ->sortBy(fn ($c) => array_search((int) $c->cat_id, $ids, true))
+            ->values();
+        if ($cats->isEmpty()) {
+            return [];
+        }
+
+        $parents = ArCategory::whereIn('cat_id', $cats->pluck('cat_parent')->filter()->unique()->values())
+            ->where('cat_status', 1)
+            ->get(['cat_id', 'cat_name', 'cat_slug'])
+            ->keyBy('cat_id');
+
+        $child = $cats->first(fn ($c) => (int) $c->cat_parent !== 0 && $parents->has($c->cat_parent))
+            ?? $cats->first(fn ($c) => (int) $c->cat_parent === 0)
+            ?? $cats->first();
+
+        $trail = [];
+        if ((int) $child->cat_parent !== 0 && $parents->has($child->cat_parent)) {
+            $parent = $parents->get($child->cat_parent);
+            $trail[] = ['name' => trim($parent->cat_name), 'slug' => $parent->cat_slug];
+        }
+        $trail[] = ['name' => trim($child->cat_name), 'slug' => $child->cat_slug];
+
+        return $trail;
     }
 
     private function relatedProducts(ArProduct $product, bool $wholesale)
