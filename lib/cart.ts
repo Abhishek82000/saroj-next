@@ -110,12 +110,25 @@ function findLines(root: unknown): ServerCartLine[] | undefined {
     already fixed as they're parsed; this covers lines saved in the browser earlier. */
 export const cartImage = fixImage;
 
+/** How far the cart's − / + buttons move a line: half a meter for fabric sold by
+    the meter (product_style_type = 1, which is what `unit: "meter"` means), one
+    piece for everything else. */
+export const cartStep = (l: Pick<CartLine, "unit">) => (l.unit === "meter" ? 0.5 : 1);
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** The cart + button's next quantity. */
+export const moreQty = (l: CartLine) => round2(l.qty + cartStep(l));
+
+/** "1.5 m" / "3" — a line's quantity as the stepper shows it. */
+export const qtyLabel = (l: Pick<CartLine, "qty" | "unit">) => `${l.qty}${l.unit === "meter" ? " m" : ""}`;
+
 /** The cart − button's next quantity, or a message when it would go under the
     line's minimum (1 when the line doesn't say — lines saved before minQty was stored). */
 export function lessQty(l: CartLine, wholesale: boolean): { qty: number } | { error: string } {
-  const min = l.minQty ?? 1;
-  const next = Math.round((l.qty - l.step) * 100) / 100;
-  if (next < min) return { error: `${wholesale ? "Wholesale minimum" : "Minimum"} is ${min}${l.unit === "meter" ? " m" : ""} — use Remove to take it out` };
+  const min = Math.max(1, l.minQty ?? 1);
+  const next = round2(l.qty - cartStep(l));
+  if (next < min) return { error: `${wholesale ? "Wholesale minimum" : "Minimum"} is ${min}${l.unit === "meter" ? " m" : ""}. Remove the item instead?` };
   return { qty: next };
 }
 

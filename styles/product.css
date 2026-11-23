@@ -555,17 +555,6 @@ body:has(.st-stick.on) .st-wa{ bottom:calc(16px + var(--tabbar, 0px) + 64px); }
                 box-shadow:0 30px 50px -24px rgba(16,24,32,.45); }
 .st-prod__ph{ position:relative; display:block; overflow:hidden; }
 .st-prod__ph img{ transition:transform .9s var(--ease); }
-/* soft shade at the photo foot so the peek pill reads on any print */
-.st-prod__ph::after{ content:""; position:absolute; inset:auto 0 0; height:42%; z-index:1; pointer-events:none;
-                     background:linear-gradient(to top,rgba(16,24,32,.38),transparent); opacity:0; transition:opacity .45s var(--ease); }
-.st-prod__peek{ position:absolute; left:50%; bottom:.75rem; z-index:2; display:inline-flex; align-items:center; gap:.35rem;
-                padding:.45em .95em; border-radius:99px; background:rgba(255,255,255,.95); color:var(--ink);
-                font-size:.6rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; white-space:nowrap;
-                transform:translate(-50%,12px); opacity:0; transition:transform .45s var(--ease), opacity .45s var(--ease); }
-@media (hover:hover){
-  .st-prod:hover .st-prod__ph::after{ opacity:1; }
-  .st-prod:hover .st-prod__peek{ opacity:1; transform:translate(-50%,0); }
-}
 
 .st-prod__label{ position:absolute; top:.6rem; left:.6rem; z-index:3; max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
                  padding:.34em .75em; border-radius:99px; background:var(--ochre); color:#fff;

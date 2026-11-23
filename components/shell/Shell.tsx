@@ -4,6 +4,7 @@ import MenuDrawer from "./MenuDrawer";
 import CartDrawer from "./CartDrawer";
 import SearchSheet from "./SearchSheet";
 import Toast from "./Toast";
+import RemoveNotice from "@/components/cart/LineQty";
 import Footer from "./Footer";
 import WhatsApp from "./WhatsApp";
 import TabBar from "./TabBar";
@@ -32,6 +33,7 @@ export default async function Shell({ children }: { children: React.ReactNode })
       <SearchSheet navMenu={navMenu} handicraftCats={handicraftCats} />
       <LoginModal />
       <Toast />
+      <RemoveNotice />
       <MarqueeDrag />
     </StoreProvider>
   );

@@ -4,27 +4,13 @@ import Icon from "@/components/ui/Icon";
 import { CartBodySkeleton } from "@/components/ui/Skeleton";
 import { useStore } from "@/components/shell/StoreProvider";
 import { inrExact, unitLabel } from "@/lib/site";
-import type { CartLine } from "@/lib/types";
-import { lessQty, type CartCharges, type CartTotals } from "@/lib/cart";
+import type { CartCharges, CartTotals } from "@/lib/cart";
 import { REWARD, type CartOffers } from "@/lib/offers";
 import { useCartPrice } from "@/components/cart/useCartPrice";
 import { CartProgress, CouponBox } from "@/components/cart/Offers";
+import { LineQty, RemoveButton } from "@/components/cart/LineQty";
 
-/** One line's − qty + control, holding the line at its minimum. */
-export function LineQty({ l }: { l: CartLine }) {
-  const { setQty, say, mode } = useStore();
-  return (
-    <span className="st-qty">
-      <button type="button" aria-label="Less" onClick={() => {
-        const r = lessQty(l, mode === "wholesale");
-        if ("error" in r) return say(r.error);
-        setQty(l.id, r.qty);
-      }}>−</button>
-      <span>{l.qty}{l.unit === "meter" ? " m" : ""}</span>
-      <button type="button" onClick={() => setQty(l.id, l.qty + l.step)} aria-label="More">+</button>
-    </span>
-  );
-}
+export { LineQty };
 
 /** "1,220.00" — the breakdown reads in rupees with paise. */
 const amt = (n: number) => n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -104,7 +90,7 @@ export function Totals({ subtotal: local, wholesale, server, offers, charges: qu
  * Retail is open to guests; the wholesale cart needs a login.
  */
 export default function CartView() {
-  const { cart, remove, subtotal, mode, href, user, hydrated, cartStatus, openLogin, otherCount, switchMode } = useStore();
+  const { cart, subtotal, mode, href, user, hydrated, cartStatus, openLogin, otherCount, switchMode } = useStore();
   const wholesale = mode === "wholesale";
   const other = wholesale ? "retail" : "wholesale";
   const { totals, offers, errors, hasErrors } = useCartPrice(hydrated && !(wholesale && !user));
@@ -174,12 +160,12 @@ export default function CartView() {
                       : <span className="st-co__ph">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={l.image} alt="" /></span>}
                     <div className="st-co__lt">
                       {l.href ? <Link href={l.href} className="st-co__n">{l.name}</Link> : <span className="st-co__n">{l.name}</span>}
-                      <small>{inrExact(l.price)} · {unitLabel(l.unit)}{wholesale ? " · +GST" : ""}{l.minQty ? ` · min ${l.minQty} m` : ""}</small>
+                      <small>{inrExact(l.price)} · {unitLabel(l.unit)}{wholesale ? " · +GST" : ""}</small>
                       {l.shippingFree && <span className="st-co__shipfree"><Icon name="truck" size={12} strokeWidth={2} /> Free shipping</span>}
                       {errors[l.id] && <em className="st-co__err">{errors[l.id]} Remove it to continue.</em>}
                       <div className="st-co__lf">
                         <LineQty l={l} />
-                        <button type="button" className="st-co__x" onClick={() => remove(l.id)}>Remove</button>
+                        <RemoveButton l={l} className="st-co__x" />
                       </div>
                     </div>
                     <b className="st-co__lp">{inrExact(l.price * l.qty)}</b>

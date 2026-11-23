@@ -7,11 +7,11 @@ import { inrExact, unitLabel } from "@/lib/site";
 import { useCartPrice } from "@/components/cart/useCartPrice";
 import { CartProgress, CouponBox } from "@/components/cart/Offers";
 import CartRecent from "./CartRecent";
-import { lessQty } from "@/lib/cart";
+import { LineQty, RemoveButton } from "@/components/cart/LineQty";
 
 export default function CartDrawer() {
   const {
-    cart, cartOpen, setCartOpen, setQty, remove, subtotal, say,
+    cart, cartOpen, setCartOpen, subtotal,
     mode, otherCount, switchMode, href, user, openLogin,
   } = useStore();
   const wholesale = mode === "wholesale";
@@ -82,19 +82,11 @@ export default function CartDrawer() {
                   {l.shippingFree && <span className="st-co__shipfree"><Icon name="truck" size={12} strokeWidth={2} /> Free shipping</span>}
                   {errors[l.id] && <small className="st-co__err">{errors[l.id]}</small>}
                   <div className="st-line__foot">
-                    <span className="st-qty">
-                      <button type="button" aria-label="Less" onClick={() => {
-                        const r = lessQty(l, wholesale);
-                        if ("error" in r) return say(r.error);
-                        setQty(l.id, r.qty);
-                      }}>−</button>
-                      <span>{l.qty}{l.unit === "meter" ? " m" : ""}</span>
-                      <button type="button" onClick={() => setQty(l.id, l.qty + l.step)} aria-label="More">+</button>
-                    </span>
+                    <LineQty l={l} />
                     <span className="st-line__p">{inrExact(l.price * l.qty)}</span>
                   </div>
                 </div>
-                <button type="button" className="st-line__x" onClick={() => remove(l.id)}>Remove</button>
+                <RemoveButton l={l} className="st-line__x" />
               </div>
             ))}
           </div>
