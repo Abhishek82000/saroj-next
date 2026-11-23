@@ -26,13 +26,15 @@ const sorts: [SortKey, string][] = [
 ];
 
 export default function ShopListing({
-  q = "", items, title: titleProp, lede,
+  q = "", items, title: titleProp, heading, lede,
   categories, currentSlug, currentTag, sort: liveSort, tags, priceRange, saleProducts, paging, after,
 }: {
   q?: string;
   /** The live list from the API — every product (/shop), a category or a tag. */
   items: Product[];
   title?: string;
+  /** The H1 when it should differ from `title` (a category's cat_heading); absent uses `title`. */
+  heading?: string;
   /** Line under the heading; empty or absent hides it. */
   lede?: string;
   /** A category page's live sidebar facets — every storefront category, its tags,
@@ -172,7 +174,7 @@ export default function ShopListing({
             <Link href="/">Home</Link><span aria-hidden="true">/</span>
             <span>{f.state.q ? "Search" : title}</span>
           </nav>
-          <h1>{title}</h1>
+          <h1>{heading || title}</h1>
           {lede && <p>{lede}</p>}
         </div>
       </div>

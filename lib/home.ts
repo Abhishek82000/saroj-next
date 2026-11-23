@@ -138,6 +138,8 @@ export interface CategoryProducts {
   saleProducts: SaleProduct[];
   /** `categories` — the fabric categories, for the fabric house under the list. */
   fabricCategories: CommonFeaturedCategory[];
+  /** The category's `cat_heading` as plain text, for the listing's H1; empty for tags or when unset (the H1 then uses `name`). */
+  heading?: string;
   /** The category's `cat_short_desc` as plain text; empty for tags or when unset. */
   shortDesc?: string;
   /** The category's `cat_desc` as editor HTML; empty for tags or when unset. */
@@ -312,6 +314,7 @@ async function getListingProducts(by: Listing, sort: ProductsApiSort, name: (j: 
 
     return {
       name: name(firstJson),
+      heading: plain(cat?.cat_heading ?? ""),
       shortDesc: plain(cat?.cat_short_desc ?? ""),
       /* Kept as HTML; an editor that left only empty tags/&nbsp; counts as unset. */
       description: plain(cat?.cat_desc ?? "") ? (cat?.cat_desc ?? "").trim() : "",

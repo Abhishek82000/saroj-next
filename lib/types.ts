@@ -279,6 +279,8 @@ export interface ProductsApiResponse {
     /** The listed category itself. `cat_short_desc` is editor HTML, null when unset. */
     category?: {
       id: number; name: string; slug: string; cat_short_desc?: string | null;
+      /** The admin's on-page heading (cat_heading), shown as the listing's H1 instead of the name; null when unset. */
+      cat_heading?: string | null;
       /** The category's long description (editor HTML), shown at the foot of its listing. */
       cat_desc?: string | null;
       /** SEO fields set in the admin; null/empty when unset. */

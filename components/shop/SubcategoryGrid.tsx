@@ -13,11 +13,12 @@ import type { CommonFeaturedCategory } from "@/lib/types";
  * opening that subcategory's own listing. A banded header with a slowly
  * turning block-print rosette sets it apart from a plain product listing.
  */
-export default function SubcategoryGrid({ title, lede, subcategories, wholesale }: {
-  title: string; lede?: string; subcategories: CommonFeaturedCategory[]; wholesale?: boolean;
+export default function SubcategoryGrid({ title, heading, lede, subcategories, wholesale }: {
+  /** The category name: breadcrumb and section label. `heading` (cat_heading) is the H1 when set. */
+  title: string; heading?: string; lede?: string; subcategories: CommonFeaturedCategory[]; wholesale?: boolean;
 }) {
   const hrefFor = wholesale ? wholesaleCategoryHref : categoryHref;
-  const t = title.trim();
+  const t = (heading || title).trim();
   const cut = t.lastIndexOf(" ");
   const lead = cut > 0 ? t.slice(0, cut) : "";
   const last = cut > 0 ? t.slice(cut + 1) : t;

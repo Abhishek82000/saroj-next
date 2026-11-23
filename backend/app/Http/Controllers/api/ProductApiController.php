@@ -107,7 +107,7 @@ class ProductApiController extends Controller
         return response()->json([
             'success' => true,
             'data'    => [
-                'category'    => $category ? ['id' => $category->cat_id, 'name' => $category->cat_name, 'cat_short_desc' => $category->cat_short_desc, 'slug' => $category->cat_slug] : null,
+                'category'    => $category ? ['id' => $category->cat_id, 'name' => $category->cat_name, 'cat_heading' => $category->cat_heading, 'cat_short_desc' => $category->cat_short_desc, 'slug' => $category->cat_slug] : null,
                 'tag'         => $tag ? ['id' => $tag->tag_id, 'name' => $tag->tag_name, 'cat_short_desc' => "", 'slug' => $tag->tag_slug] : null,
                 'categoryList'    => $categoryList,
                 'tagsList'         => $tagsList,

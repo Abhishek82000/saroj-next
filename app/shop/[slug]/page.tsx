@@ -62,6 +62,8 @@ export async function CategoryView({ params, searchParams, wholesale }: { params
   const { name, categories, tags, priceRange, saleProducts, fabricCategories } = listing;
   const subcategories = listing.subcategories ?? [];
   const title = name || titleFromSlug(slug);
+  /* The H1: the admin's cat_heading when set, else the category name. Breadcrumbs, meta and structured data keep the name. */
+  const heading = (!listing.tag && listing.heading) || title;
   const base = wholesale ? WHOLESALE_SECTION : "/shop";
   const path = `${base}/${slug}`;
   /* Structured data: the same description the page's meta carries. */
@@ -80,7 +82,7 @@ export async function CategoryView({ params, searchParams, wholesale }: { params
   if (!listing.tag && subcategories.length > 0) {
     return (
       <main id="main">
-        <SubcategoryGrid title={title} lede={listing.shortDesc} subcategories={subcategories} wholesale={wholesale} />
+        <SubcategoryGrid title={title} heading={heading} lede={listing.shortDesc} subcategories={subcategories} wholesale={wholesale} />
         <CategoryAbout title={title} html={listing.description} />
         <JsonLd data={ld(subcategories.map((c) => ({ name: c.name, path: `${base}/${c.slug}`, image: c.image || undefined })))} />
       </main>
@@ -98,6 +100,7 @@ export async function CategoryView({ params, searchParams, wholesale }: { params
       <ShopListing
         items={products}
         title={title}
+        heading={heading}
         lede={listing.tag ? undefined : listing.shortDesc}
         categories={categories}
         currentSlug={listing.tag ? undefined : slug}
