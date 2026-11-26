@@ -317,7 +317,28 @@ class CashfreeApiController extends Controller
         }
 
         if ($order->trans_method !== self::METHOD_BANK && (int) $order->trans_payment_status !== self::PAID) {
-            $this->settle($order);
+            try {
+                $this->settle($order);
+            } catch (\Throwable $e) {
+                // Never show the buyer a raw server/SQL error. Log it, and answer
+                // "pending" so the page keeps checking; the webhook or a later
+                // check settles it once whatever broke is fixed.
+                Log::error('Cashfree settle failed', [
+                    'order' => $order->trans_order_number,
+                    'error' => $e->getMessage(),
+                ]);
+                return response()->json([
+                    'status'  => 'success',
+                    'message' => 'We received your payment and are confirming your order.',
+                    'order'   => [
+                        'order_number'   => $order->trans_order_number,
+                        'payment_status' => 'pending',
+                        'amount'         => (float) $order->trans_amt,
+                        'is_wholesale'   => (int) $order->trans_is_wholesale === 1,
+                        'receipt'        => null,
+                    ],
+                ]);
+            }
             $order->refresh();
         }
 
@@ -400,7 +421,16 @@ class CashfreeApiController extends Controller
         $orderId = data_get(json_decode($raw, true), 'data.order.order_id');
         $order = $orderId ? ArTransactions::where('trans_order_number', $orderId)->first() : null;
         if ($order && (int) $order->trans_payment_status !== self::PAID) {
-            $this->settle($order);
+            try {
+                $this->settle($order);
+            } catch (\Throwable $e) {
+                Log::error('Cashfree webhook settle failed', [
+                    'order' => $order->trans_order_number,
+                    'error' => $e->getMessage(),
+                ]);
+                // Non-2xx so Cashfree retries the webhook later.
+                return response()->json(['status' => 'error'], 500);
+            }
         }
 
         return response()->json(['status' => 'ok']);
@@ -444,7 +474,8 @@ class CashfreeApiController extends Controller
                 ->update([
                     'trans_status'            => self::FAILED,
                     'trans_payment_status'    => self::FAILED,
-                    'trans_cashfree_response' => $payments->body(),
+                    // A query-builder update skips the model's mutator, so make it ASCII-safe here.
+                    'trans_cashfree_response' => ArTransactions::asciiJson($payments->body()),
                 ]);
         }
     }

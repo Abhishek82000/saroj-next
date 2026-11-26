@@ -366,7 +366,11 @@ export async function getPaymentStatus(orderNumber: string, receiptToken?: strin
       order?: { order_number: string; payment_status: PaymentState; amount: number; is_wholesale: boolean; receipt?: RawReceipt | null };
     };
     if (!res.ok || !json.order) {
-      return { ok: false, notFound: res.status === 404, message: json.message ?? "Couldn't check the payment — please try again." };
+      // A 5xx message is a raw server/SQL error — never show it to the buyer.
+      const message = res.status >= 500
+        ? "We received your payment and are confirming your order. Please check again in a minute."
+        : (json.message ?? "Couldn't check the payment — please try again.");
+      return { ok: false, notFound: res.status === 404, message };
     }
     const o = json.order;
     return {
