@@ -1,0 +1,38 @@
+/* ---------- plain pages: product and checkout ----------
+   The homepage keeps its motion (reveals, drifting rails, sliders). Pages
+   whose <main> carries data-motion="plain" (the product page, checkout and
+   the order status / thank-you page) stand still so they paint and respond
+   fast. That means no entrance choreography, marquees, sways, pulses or hover
+   lifts. Functional state changes (gallery zoom, floating field labels, the
+   sticky buy bar, tabs, toasts) still happen, just instantly.
+   The rails' JS drift is switched off for the same scope in useLoopRail.
+   Loaded last, so it wins over the page sheets. */
+
+[data-motion="plain"] *,
+[data-motion="plain"] *::before,
+[data-motion="plain"] *::after{ animation:none !important; transition:none !important; }
+
+/* Marquees become ordinary sideways scrollers (their arrows then scroll
+   instead of scrubbing), and the repeat copies that made the loop seamless
+   are dropped. */
+[data-motion="plain"] .hc .hc-fstrip__view{ overflow-x:auto; scrollbar-width:none; }
+[data-motion="plain"] .hc .hc-fstrip__view::-webkit-scrollbar{ display:none; }
+[data-motion="plain"] .hc .hc-fstrip__track > li[aria-hidden]{ display:none; }
+
+/* No hover lifts, nudges or photo zooms on cards and buttons. */
+[data-motion="plain"] .st-thumb:hover,
+[data-motion="plain"] .st-qty-step button:is(:hover,:active),
+[data-motion="plain"] .st-makes button:hover,
+[data-motion="plain"] .st-coupon:hover,
+[data-motion="plain"] .st-arrow:hover,
+[data-motion="plain"] .st-prod:hover,
+[data-motion="plain"] .st-prod:hover img,
+[data-motion="plain"] .st-prod__add:active,
+[data-motion="plain"] .st-swatch:hover,
+[data-motion="plain"] .st-imgswatch:hover,
+[data-motion="plain"] .st-whcat:hover .st-whcat__ph,
+[data-motion="plain"] .st-review__stars button:hover,
+[data-motion="plain"] a.st-co__ph:hover img,
+[data-motion="plain"] .hc .hc-btn:active,
+[data-motion="plain"] .hc .hc-fstrip__item:hover .hc-fstrip__ph,
+[data-motion="plain"] .hc .hc-fstrip__item:hover .hc-fstrip__ph img{ transform:none; }

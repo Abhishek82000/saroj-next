@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { useStore } from "@/components/shell/StoreProvider";
 import { readOrderSnapshot, type OrderPaymentStatus, type ReceiptItem } from "@/lib/checkout";
@@ -9,10 +9,8 @@ import { cartImage } from "@/lib/cart";
 
 /**
  * The thank-you page — shown by OrderStatusView once an order is paid (or,
- * wholesale, placed for bank transfer). A carved block comes down and prints
- * the seal, a handful of block-print motifs scatter, then the receipt
- * unrolls like a length of cloth and the order's journey draws itself in.
- * All of it stands still under prefers-reduced-motion.
+ * wholesale, placed for bank transfer). Plain and still like the rest of
+ * checkout: the seal, receipt and next steps are all on screen at once.
  *
  * The details come from the order's receipt (only for whoever placed it —
  * the receipt token); product photos from the cart this device ordered.
@@ -37,70 +35,7 @@ const parseWhen = (s?: string) => {
   return Number.isNaN(t.getTime()) ? new Date() : t;
 };
 
-const reduced = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-/** Counts up to `to` once the seal is down. */
-function useCountUp(to: number, delay = 900, ms = 1300) {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (reduced()) { setV(to); return; }
-    let raf = 0;
-    const start = performance.now() + delay;
-    const tick = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / ms));
-      setV(to * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    /* rAF stalls in a background tab — land on the figure regardless. */
-    const done = setTimeout(() => { cancelAnimationFrame(raf); setV(to); }, delay + ms + 300);
-    return () => { cancelAnimationFrame(raf); clearTimeout(done); };
-  }, [to, delay, ms]);
-  return v;
-}
-
-/* ---------- the block-print motifs the confetti is cut from ---------- */
-
-const BUTI = [0, 72, 144, 216, 288].map((a) => {
-  const r = (a * Math.PI) / 180;
-  return [10 + 5 * Math.sin(r), 10 - 5 * Math.cos(r)];
-});
-const MOTIFS = [
-  <g key="buti">{BUTI.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.3} />)}<circle cx={10} cy={10} r={2} fill="var(--paper)" /></g>,
-  <path key="paisley" d="M11 1.5c4.5 4 7 8.5 4.6 13.2A5.2 5.2 0 0 1 6 12.3C6 8.6 9.6 7.4 11 1.5Z" />,
-  <path key="diamond" d="M10 1.5 18.5 10 10 18.5 1.5 10Z" />,
-  <circle key="ring" cx={10} cy={10} r={6.5} fill="none" stroke="currentColor" strokeWidth={3} />,
-  <path key="leaf" d="M2 18C2 8 8 2 18 2 18 12 12 18 2 18Z" />,
-];
-const INKS = ["var(--cobalt)", "var(--teal)", "var(--lac)", "var(--ochre)"];
-
-function Confetti() {
-  const [pieces, setPieces] = useState<React.CSSProperties[] | null>(null);
-  useEffect(() => {
-    if (reduced()) return;
-    setPieces(Array.from({ length: 44 }, (_, i) => ({
-      "--dx": `${(Math.random() - 0.5) * 92}vw`,
-      "--up": `${-60 - Math.random() * 160}px`,
-      "--rot": `${(Math.random() - 0.5) * 900}deg`,
-      "--sz": `${10 + Math.random() * 14}px`,
-      "--dl": `${1.05 + Math.random() * 0.25}s`,
-      "--du": `${2.6 + Math.random() * 1.6}s`,
-      color: INKS[i % INKS.length],
-    } as React.CSSProperties)));
-    const t = setTimeout(() => setPieces(null), 5200);
-    return () => clearTimeout(t);
-  }, []);
-  if (!pieces) return null;
-  return (
-    <div className="ty-confetti" aria-hidden="true">
-      {pieces.map((style, i) => (
-        <svg key={i} viewBox="0 0 20 20" style={style} fill="currentColor">{MOTIFS[i % MOTIFS.length]}</svg>
-      ))}
-    </div>
-  );
-}
-
-/** The carved block coming down, and the seal it leaves. */
+/** The block-printed seal: a check once paid, a clock while a bank transfer is awaited. */
 function Stamp({ waiting }: { waiting: boolean }) {
   const petals = Array.from({ length: 16 }, (_, i) => {
     const a = (i / 16) * Math.PI * 2;
@@ -109,7 +44,6 @@ function Stamp({ waiting }: { waiting: boolean }) {
   return (
     <div className={`ty-stamp${waiting ? " ty-stamp--wait" : ""}`} aria-hidden="true">
       <svg viewBox="0 0 160 160" overflow="visible">
-        <circle className="ty-stamp__ripple" cx="80" cy="80" r="62" />
         <g className="ty-stamp__print">
           <g className="ty-stamp__petals">{petals}</g>
           <circle cx="80" cy="80" r="52" />
@@ -117,12 +51,6 @@ function Stamp({ waiting }: { waiting: boolean }) {
           {waiting
             ? <path className="ty-stamp__mark" d="M80 56v26l16 10" />
             : <path className="ty-stamp__mark" d="M57 82l16 16 31-34" />}
-        </g>
-        <g className="ty-stamp__block">
-          <rect x="62" y="-34" width="36" height="40" rx="12" className="ty-wood ty-wood--dark" />
-          <rect x="10" y="2" width="140" height="148" rx="16" className="ty-wood" />
-          <path d="M22 30c30-6 80 6 116-2M22 70c40 8 70-6 116 4M22 112c34-6 76 8 116-2" className="ty-grain" />
-          <rect x="10" y="140" width="140" height="10" rx="4" className="ty-wood__face" />
         </g>
       </svg>
     </div>
@@ -145,7 +73,6 @@ export default function ThankYouView({ order }: { order: OrderPaymentStatus }) {
   const { user, href } = useStore();
   const r = order.receipt;
   const bank = order.state === "awaiting_transfer";
-  const amount = useCountUp(order.amount);
   const [copied, setCopied] = useState(false);
 
   const first = (r?.name || (user && user.name !== user.mobile ? user.name : "")).trim().split(" ")[0];
@@ -191,8 +118,7 @@ export default function ThankYouView({ order }: { order: OrderPaymentStatus }) {
       ];
 
   return (
-    <main id="main" className={`ty${bank ? " ty--bank" : ""}`}>
-      <Confetti />
+    <main id="main" data-motion="plain" className={`ty${bank ? " ty--bank" : ""}`}>
       <div className="ty__steps">
         <div className="st-wrap">
           <ol className="st-co__steps" aria-label="Progress">
@@ -221,7 +147,7 @@ export default function ThankYouView({ order }: { order: OrderPaymentStatus }) {
           </button>
           <div className="ty-chip ty-chip--amt">
             <small>{bank ? "To transfer" : "Paid"}</small>
-            <b>{inrExact(amount)}</b>
+            <b>{inrExact(order.amount)}</b>
             {order.wholesale && <span className="ty-chip__note">incl. GST</span>}
           </div>
         </div>

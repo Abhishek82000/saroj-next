@@ -267,6 +267,16 @@ function Tracking({ o }: { o: Order }) {
       </>
     )],
     ["Tracking URL", o.trackingUrl && <a href={o.trackingUrl} target="_blank" rel="noreferrer">{o.trackingUrl}</a>],
+    // Admin has set both tracking ID and URL → link to Delhivery's public tracking page.
+    ["Track Shipment", o.trackingId && o.trackingUrl && (
+      <a
+        href={`https://www.delhivery.com/track-v2/package/${encodeURIComponent(o.trackingId)}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Track on Delhivery
+      </a>
+    )],
     ["Current Status", t && (t.statusType ? `${t.status} (${t.statusType})` : t.status)],
     ["Current Location", t?.location],
     ["Expected Delivery", t?.expectedDelivery && fmtDate(t.expectedDelivery)],

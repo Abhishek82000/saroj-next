@@ -209,12 +209,12 @@ export default function CheckoutView() {
   /* Logged in, the cart comes from the account — on a fresh load (back from Cashfree, say)
      it's empty until that answers, which must not read as "Your cart is empty". */
   if (!hydrated || (cartStatus === "loading" && cart.length === 0)) {
-    return <main id="main">{head}<div className="st-wrap st-co" aria-busy="true"><CheckoutBodySkeleton /></div></main>;
+    return <main id="main" data-motion="plain">{head}<div className="st-wrap st-co" aria-busy="true"><CheckoutBodySkeleton /></div></main>;
   }
 
   if (wholesale && !user) {
     return (
-      <main id="main">{head}
+      <main id="main" data-motion="plain">{head}
         <div className="st-wrap st-co"><div className="st-co__empty">
           <Icon name="lock" size={32} strokeWidth={1.3} />
           <h2>Log in to check out</h2>
@@ -227,7 +227,7 @@ export default function CheckoutView() {
 
   if (cart.length === 0 && cartStatus === "failed") {
     return (
-      <main id="main">{head}
+      <main id="main" data-motion="plain">{head}
         <div className="st-wrap st-co"><div className="st-co__empty">
           <Icon name="cart" size={32} strokeWidth={1.3} />
           <h2>Couldn&apos;t load your cart</h2>
@@ -240,7 +240,7 @@ export default function CheckoutView() {
 
   if (cart.length === 0) {
     return (
-      <main id="main">{head}
+      <main id="main" data-motion="plain">{head}
         <div className="st-wrap st-co"><div className="st-co__empty">
           <Icon name="cart" size={32} strokeWidth={1.3} />
           <h2>Your cart is empty</h2>
@@ -276,7 +276,7 @@ export default function CheckoutView() {
   const stateCityLocked = pin.state !== "fail";
 
   return (
-    <main id="main" className="st-co__page st-co__page--split">
+    <main id="main" data-motion="plain" className="st-co__page st-co__page--split">
       <div className="st-co__bar">
         <div className="st-wrap">
           <ol className="st-co__steps" aria-label="Progress">

@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
  * renders them twice (`loop`) and drifts forward; on passing the first copy it
  * jumps back by exactly one copy's width, so it never visibly rewinds.
  * Still a native scroller: swipe and the arrows work, and the drift pauses on
- * hover/touch/focus and for reduced-motion users.
+ * hover/touch/focus and for reduced-motion users. Inside a data-motion="plain"
+ * page it never loops or drifts: just the cards in a native scroller.
  */
 export function useLoopRail(count: number, speed = 32 /* px per second */) {
   const rail = useRef<HTMLDivElement>(null);
@@ -46,7 +47,8 @@ export function useLoopRail(count: number, speed = 32 /* px per second */) {
      on the way out doesn't, so a row that only overflowed by its padding flipped on and off forever. */
   useEffect(() => {
     const el = rail.current;
-    if (!el || count < 2) return setLoop(false);
+    /* Plain pages (product, checkout: styles/plain.css) keep a still, native scroller. */
+    if (!el || count < 2 || el.closest('[data-motion="plain"]')) return setLoop(false);
     if (!near) return;
     const oneCopy = () => {
       if (loop) return period();

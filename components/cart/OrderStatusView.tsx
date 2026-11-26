@@ -103,7 +103,7 @@ export default function OrderStatusView() {
   }
 
   return (
-    <main id="main">
+    <main id="main" data-motion="plain">
       <div className="st-co__top">
         <div className="st-wrap">
           <ol className="st-co__steps" aria-label="Progress">

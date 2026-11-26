@@ -20,3 +20,5 @@
 @import "../styles/contact.css";
 @import "../styles/crafthouse.css";
 @import "../styles/about.css";
+/* Last: product and checkout pages opt out of motion (data-motion="plain"). */
+@import "../styles/plain.css";

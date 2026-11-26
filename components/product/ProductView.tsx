@@ -25,7 +25,8 @@ export default function ProductView({
   const also = detail?.related ?? related ?? [];
 
   return (
-    <main id="main">
+    /* Plain: no motion on the product page (styles/plain.css). */
+    <main id="main" data-motion="plain">
       {/* Handicraft pieces get the handicraft footer. */}
       {p.kind === "craft" && <HandicraftFooter />}
       {/* Full width: .st-pd pads itself to the page edge, like every other section. */}
