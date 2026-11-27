@@ -271,7 +271,7 @@ class CashfreeApiController extends Controller
             ]);
         }
 
-        $cf = $this->createCashfreeOrder($order, $user, $wholesale);
+        $cf = $this->createCashfreeOrder($order, $user, $wholesale, $this->returnOrigin($request));
         if (!$cf || empty($cf['payment_session_id'])) {
             $order->trans_status = self::FAILED;
             $order->trans_payment_status = self::FAILED;
@@ -670,11 +670,53 @@ class CashfreeApiController extends Controller
         return $row->ui_prefix . sprintf('%04d', $next);
     }
 
-    private function createCashfreeOrder(ArTransactions $order, ArUsers $user, bool $wholesale): ?array
+    /**
+     * Where Cashfree sends the buyer back: the origin the checkout page was
+     * on (paynow's `return_origin`), when it's one we serve — otherwise the
+     * configured frontend_url. The login lives in that origin's localStorage,
+     * so returning to a different one (bare domain vs www, localhost, a
+     * preview deploy) shows the buyer as logged out.
+     *
+     * Allowed: frontend_url itself, its www/bare twin, anything listed in
+     * CASHFREE_RETURN_ORIGINS (comma-separated), and — outside production —
+     * http://localhost / 127.0.0.1 on any port.
+     */
+    private function returnOrigin(Request $request): string
+    {
+        $default = rtrim((string) config('services.cashfree.frontend_url'), '/');
+        $asked = rtrim(trim((string) $request->input('return_origin')), '/');
+        if ($asked === '' || !preg_match('#^https?://[a-z0-9.-]+(:\d{1,5})?$#i', $asked)) {
+            return $default;
+        }
+        $asked = strtolower($asked);
+
+        $allowed = array_filter(array_map(
+            fn ($o) => strtolower(rtrim(trim($o), '/')),
+            explode(',', (string) config('services.cashfree.return_origins', ''))
+        ));
+        $allowed[] = strtolower($default);
+        // www.example.com <-> example.com
+        $host = parse_url($default, PHP_URL_HOST);
+        $scheme = parse_url($default, PHP_URL_SCHEME) ?: 'https';
+        if ($host) {
+            $twin = Str::startsWith($host, 'www.') ? substr($host, 4) : 'www.' . $host;
+            $allowed[] = strtolower($scheme . '://' . $twin);
+        }
+
+        if (in_array($asked, $allowed, true)) {
+            return $asked;
+        }
+        if (!$this->isProduction() && preg_match('#^http://(localhost|127\.0\.0\.1)(:\d{1,5})?$#', $asked)) {
+            return $asked;
+        }
+        return $default;
+    }
+
+    private function createCashfreeOrder(ArTransactions $order, ArUsers $user, bool $wholesale, string $origin): ?array
     {
         $customerId = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $user->user_unique_id) ?: 'cust_' . $user->user_id;
         $path = $wholesale ? '/wholesale-fabric/checkout/status' : '/checkout/status';
-        $meta = ['return_url' => rtrim(config('services.cashfree.frontend_url'), '/') . $path
+        $meta = ['return_url' => $origin . $path
             . '?order_id={order_id}&t=' . $this->receiptToken($order->trans_order_number)];
         // Cashfree only calls https endpoints.
         $notify = route('cashfree.webhook');

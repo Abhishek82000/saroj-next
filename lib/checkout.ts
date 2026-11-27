@@ -184,6 +184,11 @@ export interface PayNowPayload {
   final_amount: number;
   /** Wholesale only. */
   gst: { gstin: string; business_name: string } | null;
+  /** This page's origin, so Cashfree sends the buyer back to the same site — the
+      login lives in this origin's localStorage, and another origin (www vs bare
+      domain, localhost, a preview deploy) would show them logged out. The server
+      only uses it if it's on its allowlist. */
+  return_origin?: string;
 }
 
 export function buildPayNowPayload(
@@ -224,6 +229,7 @@ export function buildPayNowPayload(
     subtotal: o.subtotal,
     final_amount: o.finalAmount,
     gst: o.wholesale ? { gstin: f.gstin.trim().toUpperCase(), business_name: f.business.trim() } : null,
+    ...(typeof window !== "undefined" ? { return_origin: window.location.origin } : {}),
   };
 }
 

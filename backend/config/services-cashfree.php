@@ -14,6 +14,11 @@ return [
         // Where the Next.js storefront lives — Cashfree sends the buyer back to
         // <frontend_url>/checkout/status (or /wholesale-fabric/checkout/status).
         'frontend_url' => env('CASHFREE_FRONTEND_URL', 'https://www.sarojtextile.com'),
+        // Other storefront origins a checkout may start on (comma-separated, e.g. a
+        // staging or preview domain). The buyer returns to the origin they paid
+        // from when it's here — their login is stored per origin. frontend_url,
+        // its www/bare twin and (sandbox only) localhost are always allowed.
+        'return_origins' => env('CASHFREE_RETURN_ORIGINS', ''),
     ],
 
 ];
