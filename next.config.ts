@@ -42,6 +42,19 @@ const nextConfig: NextConfig = {
       { source: "/api/offers/:path*", destination: `${API}/api/offers/:path*` },
     ];
   },
+  // One canonical host. The bare domain and www both served the site, and a
+  // login (kept in localStorage) belongs to one origin only — so a shopper on
+  // sarojtextile.com came back from Cashfree (return_url is www) logged out.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "sarojtextile.com" }],
+        destination: "https://www.sarojtextile.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
