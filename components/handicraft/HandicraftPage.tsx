@@ -444,7 +444,7 @@ export default function HandicraftPage({ data }: { data: HandicraftData }) {
               </em>
             </h2>
             <p className="hc-lede rv" data-d="2">
-              We are working to build one shop destination for traditional <b>handmade printed cotton bags, boxes, stationery & journals, lifestyle organisation, and corporate or customised gifting.</b>
+              We are working to build one shop destination for traditional <b>Sustainable Handmade Products printed cotton bags, boxes, stationery & journals, lifestyle organisation, and corporate or customised gifting.</b>
             </p>
             <ul className="hc-wheel-chips rv" data-d="2">
               <li><b>{faces.length}</b> {faces.length === 1 ? "craft" : "crafts"}</li>
@@ -549,7 +549,7 @@ export default function HandicraftPage({ data }: { data: HandicraftData }) {
               <span className="ln"><span>Inspired to Create  <em className="hc-dv">More.</em></span></span>
             </h2>
             <p className="hj__sub fade f2">
-              After excelling in the textile industry for <b>30 years of dedication and hard work</b>, we are now ready to introduce a new category with the same passion and commitment.
+              After excelling in the textile industry for <b>30 years of dedication and hard work</b>, we are now ready to introduce a new category of <b>ecofriendly handmade products</b> with the same passion and commitment.
             </p>
             <div className="hc-hero__cta hj__cta fade f3">
               <Link href="/shop" className="hc-btn hc-btn--solid">Shop handicraft</Link>
@@ -621,7 +621,7 @@ export default function HandicraftPage({ data }: { data: HandicraftData }) {
 
           <div className="hc-vbanner__in">
             <h2>Paper and <br/>Fabric Creations.</h2>
-            <p>Our range of products is divided into two main categories: Paper creations and Fabric Creations. We bring them together to design products that are as useful as they are delightful.</p>
+            <p>Our range of <b>handmade products</b> is divided into two main categories: Paper creations and Fabric Creations. We bring them together to design products that are as useful as they are delightful.</p>
             <p className="hc-lede rv" data-d="2" style={{fontSize:"16px", fontWeight:"600", marginTop:"4px" }}><em>A quick reminder that each piece passes a high-quality standard and is made by human hands, not factory lines.</em></p>
             {video.href && (
               <div className="hc-hero__cta" style={{ justifyContent: "flex-start" }}>

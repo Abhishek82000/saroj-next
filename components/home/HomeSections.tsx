@@ -14,7 +14,6 @@ import Bulk from "@/components/home/Bulk";
 import Journal from "@/components/home/Journal";
 import Rail from "@/components/product/Rail";
 import HandicraftRail from "@/components/product/HandicraftRail";
-import BannerSlider from "@/components/home/BannerSlider";
 import JsonLd from "@/components/seo/JsonLd";
 import { getBlogList } from "@/lib/blogs";
 import { apiProductToProduct, buildReels, loadHomeData } from "@/lib/home";
@@ -48,7 +47,8 @@ export default async function HomeSections({ wholesale }: { wholesale?: Wholesal
 
   return (
     <main id="main">
-      {hasBanner && <BannerSlider slides={homeData.slides} />}
+      {/* `top_slider` banners, in the same small-card slider as the mid-page ones. */}
+      {hasBanner && <MidBanners slides={homeData.slides} top />}
       {/* Under a banner the plates are off the first screen on a phone: preloading them
           at high priority only slows the banner, which is the page's largest paint. */}
       <Hero categories={homeData.categories} priority={!hasBanner} />

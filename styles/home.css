@@ -943,6 +943,8 @@
    Three to a view on desktop, one and a fifth on phones. Scroll-snapped so a swipe
    or the auto-step always lands on a banner edge. */
 .st-midb{ padding-block:0 clamp(34px,6vw,54px); }
+/* As the home page's top banner: a little air under the header. */
+.st-midb--top{ padding-block:clamp(16px,2.4vw,28px) clamp(18px,3vw,32px); }
 .st-midb__rail{ --gap:clamp(10px,1.4vw,18px); display:flex; gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory;
                 scroll-behavior:smooth; scrollbar-width:none; -ms-overflow-style:none; padding-block:6px 14px; }
 .st-midb__rail::-webkit-scrollbar{ display:none; }

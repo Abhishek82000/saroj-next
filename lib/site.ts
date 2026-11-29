@@ -39,7 +39,7 @@ export const site = {
   ],
   /** Shown in the ticker. */
   ticker: [
-    ["Use coupon ABOVE4K for ", "10% OFF"],
+    ["Use coupon ABOVE4K for ", "5% OFF"],
     ["Free shipping on orders above ", "₹2000"],
   ] as [string, string][],
   /** Shown in the ticker on the wholesale pages (/wholesale-fabric, /wholesale/…) instead. */

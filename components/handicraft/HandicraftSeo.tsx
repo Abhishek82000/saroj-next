@@ -5,7 +5,7 @@ const BLOCKS: { h: string; p: string[] }[] = [
   {
     h: "",
     p: [
-      "We believe our everyday surroundings play a big role in our daily mood and functionality, so little things we use every day deserve a little extra charm. Our range of products are designed to bring creativity and beautiful designs together to transform everyday essentials into something special. So whether you are going out, organising your workspace or lifestyle essentials, or thinking of a thoughtful gift, we design to fit naturally into your routine.",
+      "We believe our everyday surroundings play a big role in our daily mood and functionality, so little things we use every day deserve a little extra charm. Our range of ecofriendly handmade products are designed to bring creativity and beautiful designs together to transform everyday essentials into something special. So whether you are going out, organising your workspace or lifestyle essentials, or thinking of a thoughtful gift, we design to fit naturally into your routine.",
     ],
   },
   {
@@ -18,7 +18,7 @@ const BLOCKS: { h: string; p: string[] }[] = [
     h: "Making Sustainable life choices",
     p: [
       "At Saroj, we make our products thoughtfully made for a better future. Our collection brings both paper and fabric together to add beauty, character, and functionality in daily life. From reusable fabric bags and practical organizers to journals, notebooks, and thoughtfully designed gifting essentials, we offer alternatives that encourage people to choose products they can use and enjoy in their daily routines.",
-      "We make sustainable products with purpose, appreciating thoughtful designs and making more mindful decisions about what we bring into our lives. With a legacy of three decades in the textile industry and a growing range of handcrafted lifestyle products, we continue to explore new possibilities while keeping creativity at the heart of what we do.",
+      "We make sustainable handemade products with purpose, appreciating thoughtful designs and making more mindful decisions about what we bring into our lives. With a legacy of three decades in the textile industry and a growing range of handcrafted lifestyle products, we continue to explore new possibilities while keeping creativity at the heart of what we do.",
       "Because thoughtful choices don't have to be complicated. Sometimes, they begin with the everyday things we choose to use.",
     ],
   },
@@ -35,6 +35,7 @@ const BLOCKS: { h: string; p: string[] }[] = [
     p: [
       "Welcome to the world of paper creations with journals, notebooks, diaries, bookmarks and creative stationery accessories that make boring works like writing, planning and gifting a little more special.",
       "Writing down your thoughts, Drawing your next big idea or Choosing a thoughtful gift is no longer boring. Fun and creativity are offered on every page of our collection. Our designs are flexible, so we have something for every dreamer, planner and everyone in between.",
+      "If you are an individual buyer or someone looking for wholesale handmade products, we have got you covered."
     ],
   },
 ];

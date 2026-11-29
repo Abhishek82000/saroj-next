@@ -10,7 +10,11 @@ import type { BannerSlide } from "@/lib/types";
  * steps along by itself, one banner at a time, and wraps back to the start;
  * it holds still while hovered, touched or focused, and for reduced motion.
  */
-export default function MidBanners({ slides }: { slides: BannerSlide[] }) {
+export default function MidBanners({ slides, top = false }: {
+  slides: BannerSlide[];
+  /** Used as the page's top banner: a gap under the header, and the first images load eagerly. */
+  top?: boolean;
+}) {
   const rail = useRef<HTMLDivElement>(null);
   const held = useRef(false);
 
@@ -41,7 +45,7 @@ export default function MidBanners({ slides }: { slides: BannerSlide[] }) {
   const hold = (on: boolean) => () => { held.current = on; };
 
   return (
-    <section className="st-midb" aria-label="Offers">
+    <section className={top ? "st-midb st-midb--top" : "st-midb"} aria-label="Offers">
       <div className="st-wrap st-railwrap">
         {slides.length > 1 && <>
           <button type="button" className="st-arrow st-arrow--side st-arrow--prev" onClick={() => nudge(-1)} aria-label="Previous banner"><Icon name="left" size={16} strokeWidth={1.8} /></button>
@@ -51,12 +55,12 @@ export default function MidBanners({ slides }: { slides: BannerSlide[] }) {
           onMouseEnter={hold(true)} onMouseLeave={hold(false)}
           onTouchStart={hold(true)} onTouchEnd={hold(false)}
           onFocus={hold(true)} onBlur={hold(false)}>
-          {slides.map((s) => {
+          {slides.map((s, k) => {
             const pic = (
               <picture>
                 <source media="(max-width:640px)" srcSet={s.mobileImage} />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.image} alt={s.alt} loading="lazy" />
+                <img src={s.image} alt={s.alt} loading={top && k < 3 ? "eager" : "lazy"} fetchPriority={top && k === 0 ? "high" : undefined} />
               </picture>
             );
             return s.href
