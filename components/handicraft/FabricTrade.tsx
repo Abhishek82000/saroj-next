@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import Link from "@/components/ui/SiteLink";
 import ShowMore from "@/components/ui/ShowMore";
 import Icon from "@/components/ui/Icon";
 import { site } from "@/lib/site";
@@ -11,7 +13,7 @@ type Trade = {
   title: [string, string];
   /** A line under the heading, when the panel has one. */
   sub?: string;
-  body: string[];
+  body: ReactNode[];
   /** The closing line, set apart from the paragraphs. */
   signoff: string;
   /** Prefilled WhatsApp message; when set, a WhatsApp button sits under the signoff. */
@@ -30,7 +32,7 @@ const TRADES: Trade[] = [
     title: ["A Little Something", "to Love"],
     body: [
       "At Saroj, we understand that every purchase is more than just a thing to you; it's an experience as well. So we make products that complement your personality and style.",
-      "We design products that bring colorful prints, thoughtful designs, and practical functionality together to add charm to your daily life. We design our products to suit every mood, moment, and occasion. From printed fabrics tote bags for fashion, organizers for lifestyle, and unique journals for your work, we design to make everyday living more colorful.",
+      <>We design products that bring colorful prints, thoughtful designs, and practical functionality together to add charm to your daily life. We design our products to suit every mood, moment, and occasion. From <Link href="/shop/tote-bag" className="hc-trade__link">printed fabrics tote bags</Link> for fashion, organizers for lifestyle, and unique journals for your work, we design to make everyday living more colorful.</>,
       "Explore our range of paper and fabric collections to find your new favorites. Whether you're treating yourself or looking for a gift, get the best designs to make ordinary moments feel a little more special.",
     ],
     signoff: "Bring home a little creativity. Add a little joy. Make every day special.",
@@ -45,7 +47,7 @@ const TRADES: Trade[] = [
     title: ["Wholesale", "Wonders Await!"],
     sub: "Start your next big collection with the right products!",
     body: [
-      "In the handicraft category, we bring together 3 decades of textile industry experience and passion for exploring new possibilities. If you are a reseller looking for range of wholesale handmade products or customized corporate gift hampers, we are bringing new designs every day for you to choose from.",
+      <>In the handicraft category, we bring together 3 decades of textile industry experience and passion for exploring new possibilities. If you are a reseller looking for range of <strong>wholesale handmade products</strong> or <Link href="/shop/handmade-gift-hamper" className="hc-trade__link">customized corporate gift hampers</Link>, we are bringing new designs every day for you to choose from.</>,
       "We understand that every business has its own vision, customers, and requirements. That's why we offer wholesale ordering and customization options on selected products, subject to minimum order quantities and product specifications.",
       "Our goal is to build lasting business relationships by bringing together product variety, thoughtful designs, and a commitment to quality.",
     ],

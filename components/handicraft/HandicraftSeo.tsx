@@ -1,7 +1,8 @@
 import ShowMore from "@/components/ui/ShowMore";
+import type { ReactNode } from "react";
 
 /* Long-form copy for search: real headings and paragraphs in the markup, clamped behind a "Show more". */
-const BLOCKS: { h: string; p: string[] }[] = [
+const BLOCKS: { h: string; p: ReactNode[] }[] = [
   {
     h: "",
     p: [
@@ -35,7 +36,7 @@ const BLOCKS: { h: string; p: string[] }[] = [
     p: [
       "Welcome to the world of paper creations with journals, notebooks, diaries, bookmarks and creative stationery accessories that make boring works like writing, planning and gifting a little more special.",
       "Writing down your thoughts, Drawing your next big idea or Choosing a thoughtful gift is no longer boring. Fun and creativity are offered on every page of our collection. Our designs are flexible, so we have something for every dreamer, planner and everyone in between.",
-      "If you are an individual buyer or someone looking for wholesale handmade products, we have got you covered."
+      <>If you are an individual buyer or someone looking for <strong>wholesale handmade products</strong>, we have got you covered.</>
     ],
   },
 ];

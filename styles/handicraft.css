@@ -265,6 +265,14 @@
 .hc .hc-trade--dark .hc-h2 em{ color:#f6c9c4; }
 .hc .hc-trade .hc-lede{ color:var(--ink-2); }
 .hc .hc-trade--dark .hc-lede{ color:rgba(255,255,255,.78); }
+/* Inline links in the trade copy. */
+.hc .hc-trade__link{ color:var(--ink); font-weight:500; text-decoration:underline; text-decoration-color:rgba(192,57,46,.55);
+  text-decoration-thickness:1.5px; text-underline-offset:3px; transition:color .2s, text-decoration-color .2s; }
+.hc .hc-trade__link:hover,.hc .hc-trade__link:focus-visible{ color:var(--lac); text-decoration-color:currentColor; }
+.hc .hc-trade--dark .hc-trade__link{ color:#fff; text-decoration-color:rgba(255,255,255,.55); }
+.hc .hc-trade--dark .hc-trade__link:hover,.hc .hc-trade--dark .hc-trade__link:focus-visible{ color:#fff; text-decoration-color:#fff; }
+.hc .hc-trade__p strong{ font-weight:600; color:var(--ink); }
+.hc .hc-trade--dark .hc-trade__p strong{ color:#fff; }
 /* the copy: a subtitle, paragraphs, and a closing line set apart under a short rule */
 .hc .hc-trade__sub{ position:relative; margin:.9rem 0 0; font-family:var(--d); font-style:italic; font-size:clamp(1.1rem,1.8vw,1.35rem); line-height:1.35; color:var(--cobalt); }
 .hc .hc-trade--dark .hc-trade__sub{ color:#f6c9c4; }
