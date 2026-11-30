@@ -19,7 +19,7 @@ const BLOCKS: { h: string; p: ReactNode[] }[] = [
     h: "Making Sustainable life choices",
     p: [
       "At Saroj, we make our products thoughtfully made for a better future. Our collection brings both paper and fabric together to add beauty, character, and functionality in daily life. From reusable fabric bags and practical organizers to journals, notebooks, and thoughtfully designed gifting essentials, we offer alternatives that encourage people to choose products they can use and enjoy in their daily routines.",
-      "We make sustainable handemade products with purpose, appreciating thoughtful designs and making more mindful decisions about what we bring into our lives. With a legacy of three decades in the textile industry and a growing range of handcrafted lifestyle products, we continue to explore new possibilities while keeping creativity at the heart of what we do.",
+      <>We make <strong>sustainable handemade products</strong> with purpose, appreciating thoughtful designs and making more mindful decisions about what we bring into our lives. With a legacy of three decades in the textile industry and a growing range of handcrafted lifestyle products, we continue to explore new possibilities while keeping creativity at the heart of what we do.</>,
       "Because thoughtful choices don't have to be complicated. Sometimes, they begin with the everyday things we choose to use.",
     ],
   },
