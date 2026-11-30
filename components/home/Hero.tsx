@@ -1,6 +1,6 @@
 "use client";
 import Link from "@/components/ui/SiteLink";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Photo from "@/components/ui/Photo";
 import { categoryHref } from "@/lib/nav";
 import type { CommonFeaturedCategory } from "@/lib/types";
@@ -31,7 +31,6 @@ export const swatches = [
 ];
 
 export default function Hero({ categories, priority = true }: { categories: CommonFeaturedCategory[]; priority?: boolean }) {
-  const [lit, setLit] = useState(false);
   const row = useRef<HTMLDivElement>(null);
 
   /* The API's categories in its own order: the first three on the plates, the rest in the marquee. */
@@ -42,12 +41,6 @@ export default function Hero({ categories, priority = true }: { categories: Comm
   const heroSwatches = live
     ? categories.slice(3).map((c) => ({ src: c.image, title: c.name, slug: c.slug }))
     : swatches.map(([file, title, slug]) => ({ src: CDN + file + ".webp", title, slug }));
-
-  /* One orchestrated entrance on load, then the page stays still. */
-  useEffect(() => {
-    const t = setTimeout(() => setLit(true), 100);
-    return () => clearTimeout(t);
-  }, []);
 
   /* The plates lean towards the pointer. Skipped on touch and reduced motion. */
   useEffect(() => {
@@ -68,7 +61,7 @@ export default function Hero({ categories, priority = true }: { categories: Comm
   }, []);
 
   return (
-    <section className={`st-hero${lit ? " lit" : ""}`} id="hero">
+    <section className="st-hero" id="hero">
       <div className="st-wrap">
         <div className="st-hero__type">
           <div className="st-eyebrow fade f1">Our Collections</div>

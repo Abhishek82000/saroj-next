@@ -58,15 +58,11 @@ button{ font-family:inherit; }
 .st-btn--light::after{ background:#fff; }
 .st-btn--light:hover{ color:var(--ink); }
 
-.rv{ opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
-.rv.in{ opacity:1; transform:none; }
-.rv[data-d="1"]{ transition-delay:.09s; } .rv[data-d="2"]{ transition-delay:.18s; }
-.rv[data-d="3"]{ transition-delay:.27s; } .rv[data-d="4"]{ transition-delay:.36s; }
+/* No scroll-in reveals: `.rv` (and its `data-d` stagger) is only a hook now, everything shows as it lays out. */
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   html{ scroll-behavior:auto; }
-  .rv,.fade,.st-hero__title .ln>span{ opacity:1 !important; transform:none !important; }
 }
 
 /* Keyboard users land here first. */

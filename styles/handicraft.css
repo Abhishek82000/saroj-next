@@ -33,12 +33,6 @@
 .hc .hc-btn--light::after{ background:#fff; }
 .hc .hc-btn--light:hover{ color:var(--ink); }
 .hc .hc-hero__cta{ display:flex; flex-wrap:wrap; gap:.65rem; justify-content:center; margin-top:1.8rem; }
-.hc .fade{ opacity:0; transform:translateY(20px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
-.hc .lit .fade{ opacity:1; transform:none; }
-.hc .lit .fade.f1{ transition-delay:.45s; }
-.hc .lit .fade.f2{ transition-delay:.6s; }
-.hc .lit .fade.f3{ transition-delay:.75s; }
-.hc .lit .fade.f4{ transition-delay:.9s; }
 .hc .hc-roll{ border-block:1px solid var(--line-2); background:var(--paper-2); padding:clamp(13px,2.6vw,18px) 0; overflow:hidden; }
 .hc .hc-roll ul{ display:flex; gap:2.2rem; list-style:none; margin:0; padding:0; white-space:nowrap; animation:slide 34s linear infinite; }
 .hc .hc-roll li{ font-family:var(--d); font-size:clamp(1rem,3.8vw,1.5rem); color:var(--ink-2); display:flex; align-items:center; gap:2.2rem; }
@@ -108,7 +102,6 @@
 }
 @media(prefers-reduced-motion:reduce){
   .hc *{ animation:none!important;transition-duration:.2s!important }
-  .hc .js .rv{ opacity:1;transform:none }
   .hc .js .maskrow>*{ transform:none }
   .hc .js .clip{ clip-path:none }
   .hc .hcol__in{ transform:translateY(-25%) }
@@ -174,15 +167,8 @@
 .hc .hc-vctrl.is-on .ico-off{ display:none; }
 .hc .hc-vctrl.is-on .ico-on{ display:block; }
 .hc .hc-vbanner__cap{ position:absolute; left:clamp(16px,4vw,34px); top:clamp(16px,4vw,34px); z-index:4; font-size:.54rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.28); border-radius:99px; padding:.36em .85em; }
-.hc .rv{ opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
-.hc .rv.in{ opacity:1; transform:none; }
-.hc .rv[data-d="1"]{ transition-delay:.09s; }
-.hc .rv[data-d="2"]{ transition-delay:.18s; }
-.hc .rv[data-d="3"]{ transition-delay:.27s; }
-.hc .rv[data-d="4"]{ transition-delay:.36s; }
 @media (prefers-reduced-motion: reduce){
   .hc *,.hc *::before,.hc *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
-  .hc .rv,.hc .fade,.hc .hj__title .ln>span{ opacity:1 !important; transform:none !important; }
 }
 
 /* ---------- fabric strip — the collections drifting under the fan ---------- */
@@ -327,9 +313,7 @@
 .hc .hc-wheel-title em{ position:relative; display:inline-block; font-style:italic; color:var(--cobalt); }
 .hc .hc-wheel-swash{ position:absolute; left:-2%; right:-2%; bottom:-.24em; width:104%; height:.36em; overflow:visible; }
 .hc .hc-wheel-swash path{ fill:none; stroke:var(--ochre); stroke-width:3; stroke-linecap:round; vector-effect:non-scaling-stroke;
-  stroke-dasharray:420; stroke-dashoffset:420; transition:stroke-dashoffset 1.4s .6s var(--ease); }
-.hc .hc-wheel-swash path{ opacity:.85; }
-.hc .rv.in .hc-wheel-swash path{ stroke-dashoffset:0; }
+  opacity:.85; }
 
 .hc .hc-wheel-head .hc-lede b{ font-weight:600; color:var(--ink-2); }
 /* three facts as stitched chips */

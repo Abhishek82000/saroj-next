@@ -121,17 +121,6 @@ export default function HandicraftPage({ data }: { data: HandicraftData }) {
       cleanups.push(() => io.disconnect());
     })();
 
-    /* reveal */
-    (() => {
-      const items = $$(".rv");
-      if (!("IntersectionObserver" in window) || RM) { items.forEach((e) => e.classList.add("in")); return; }
-      const io = new IntersectionObserver((en) => {
-        en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-      }, { threshold: 0.13, rootMargin: "0px 0px -7% 0px" });
-      items.forEach((e) => io.observe(e));
-      cleanups.push(() => io.disconnect());
-    })();
-
     /* hero plates parallax */
     (() => {
       const row = $("#platesRow");
@@ -323,13 +312,9 @@ export default function HandicraftPage({ data }: { data: HandicraftData }) {
       });
 
       layout();
-      if (!RM) bolts.forEach((b) => { b.style.opacity = "0"; });
       let opened = false;
-      const timers: number[] = [];
-      cleanups.push(() => timers.forEach(clearTimeout));
       const open = () => {
         if (opened) return; opened = true;
-        bolts.forEach((b, i) => timers.push(window.setTimeout(() => { b.style.opacity = "1"; }, i * 80)));
         select(0);
       };
       if ("IntersectionObserver" in window) {

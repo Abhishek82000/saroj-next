@@ -5,18 +5,11 @@
 .st-hero__title{ font-family:var(--d); font-weight:400; margin:.55rem 0 0;
                  font-size:clamp(2.7rem,10.5vw,5.2rem); line-height:.92; letter-spacing:-.03em; }
 .st-hero__title .ln{ display:block; overflow:hidden; }
-.st-hero__title .ln>span{ display:block; transform:translateY(102%); opacity:0; 
-                          transition:transform 1.05s var(--ease), opacity .75s ease; }
-.lit .st-hero__title .ln>span{ transform:none; opacity:1; }
-.lit .st-hero__title .ln:nth-child(2)>span{ transition-delay:.1s; }
+.st-hero__title .ln>span{ display:block; }
 .st-hero__title em{ font-style:italic; font-family:var(--dv); font-size:.72em; color:var(--cobalt); }
 .st-hero__sub{ color:var(--mute); font-weight:300; max-width:52ch; margin:0.8rem 0 0; font-size:clamp(.95rem,3.5vw,1.1rem); }
 .st-hero__sub b{ font-weight:500; color:var(--ink); }
 .st-hero__cta{ display:flex; flex-wrap:wrap; gap:.65rem; justify-content:center; margin-top:1.8rem; }
-.fade{ opacity:0; transform:translateY(20px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
-.lit .fade{ opacity:1; transform:none; }
-.lit .fade.f1{ transition-delay:.45s; } .lit .fade.f2{ transition-delay:.6s; }
-.lit .fade.f3{ transition-delay:.75s; } .lit .fade.f4{ transition-delay:.9s; }
 
 .st-plates{ margin-top:clamp(34px,6vw,58px); perspective:1500px; display:grid; justify-items:center; }
 .st-plates__row{ display:grid; grid-template-columns:1fr 1.5fr 1fr; align-items:center;
@@ -559,19 +552,6 @@
 /* The house photo needs its own positioned well for a filled image. */
 .st-house__ph{ position:absolute; inset:0; display:block; }
 
-/* --- hero entrance ---------------------------------------------------------
-   This used to wait for a `lit` class applied on mount, which left the whole
-   hero at opacity:0 until hydration — a blank first paint. Driving it with
-   keyframes instead means the animation starts on first paint, with no JS. */
-.fade{ opacity:0; transform:translateY(20px); animation:heroFade .9s var(--ease) forwards; }
-.fade.f1{ animation-delay:.35s; } .fade.f2{ animation-delay:.5s; }
-.fade.f3{ animation-delay:.65s; } .fade.f4{ animation-delay:.8s; }
-@keyframes heroFade{ to{ opacity:1; transform:none; } }
-
-.st-hero__title .ln>span{ animation:heroLine 1.05s var(--ease) forwards; }
-.st-hero__title .ln:nth-child(2)>span{ animation-delay:.1s; }
-@keyframes heroLine{ to{ transform:none; opacity:1; } }
-
 /* --- the craft wheel -------------------------------------------------------
    Face placement is CSS now, from an --i index rendered on the server, so the
    drum is assembled in the static HTML. Without this the six cards stacked on
@@ -580,9 +560,6 @@
            transform:translateZ(calc(var(--r) * -1)) rotateY(calc(var(--a) * -1)); }
 .st-face{ transform:rotateY(calc(var(--i) * (360deg / var(--n)))) translateZ(var(--r)); }
 
-@media (prefers-reduced-motion: reduce){
-  .fade,.st-hero__title .ln>span{ animation:none; opacity:1; transform:none; }
-}
 
 /* ============================================================
    WAYS TO BUY — wholesale + handicraft (components/home/WaysToBuy)
@@ -933,11 +910,6 @@
 @media (prefers-reduced-motion: reduce){ .st-ofrs__prog i{ transform:scaleX(1); } .st-ofr__ring{ animation:none; } }
 .st-ofrs__count{ font-size:.66rem; letter-spacing:.14em; color:var(--ink-2); font-variant-numeric:tabular-nums; }
 .st-ofrs__count b{ color:var(--ink); }
-/* tickets deal in one after another when the rail scrolls into view */
-.st-ofrs__reveal.rv{ transform:none; }
-.st-ofrs__reveal .st-ofrs__slide{ opacity:0; transform:translateX(40px) rotate(2deg); }
-.st-ofrs__reveal.in .st-ofrs__slide{ opacity:1; transform:none;
-  transition:opacity .8s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--i,0) * 110ms); }
 
 /* ---------- middle_slider: small banners between the category rails ----------
    Three to a view on desktop, one and a fifth on phones. Scroll-snapped so a swipe

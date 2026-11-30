@@ -218,7 +218,7 @@ export default function AboutPage() {
             <ol className="ab-thread__list">
               {CHAPTERS.map((c, i) => (
                 <li key={c.title} className={`ab-step${i % 2 ? " ab-step--r" : ""}`}>
-                  <span className="ab-step__knot" data-knot aria-hidden="true" />
+                  <span className="ab-step__knot is-lit" aria-hidden="true" />
                   <Reveal className="ab-step__card">
                     <div className="ab-step__img">
                       <Image src={c.img} alt="" fill sizes="(max-width:900px) 30vw, 180px" />
