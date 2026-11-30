@@ -528,22 +528,22 @@ export default function HandicraftPage({ data }: { data: HandicraftData }) {
 
         <div className="hc-wrap hj__grid">
           <div className="hj__type">
-            <div className="hc-eyebrow fade f1">A second house opens · Jaipur</div>
+            <div className="hc-eyebrow">A second house opens · Jaipur</div>
             <h2 className="hj__title" id="hj-title">
               <span className="ln"><span>Rooted in Textiles.</span></span>
               <span className="ln"><span>Inspired to Create  <em className="hc-dv">More.</em></span></span>
             </h2>
-            <p className="hj__sub fade f2">
+            <p className="hj__sub">
               After excelling in the textile industry for <b>30 years of dedication and hard work</b>, we are now ready to introduce a new category of <b>ecofriendly handmade products</b> with the same passion and commitment.
             </p>
-            <div className="hc-hero__cta hj__cta fade f3">
+            <div className="hc-hero__cta hj__cta">
               <Link href="/shop" className="hc-btn hc-btn--solid">Shop handicraft</Link>
               <a href="#cloth" className="hc-btn">Fabrics, as always</a>
             </div>
           </div>
 
           {/* three windows of a jharokha, each framing a piece */}
-          <div className="hj__stage fade f2">
+          <div className="hj__stage">
             <div className="hj-facade" id="platesRow">
               <svg className="hj-seal" viewBox="0 0 200 200" aria-hidden="true">
                 <defs><path id="hj-ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs>

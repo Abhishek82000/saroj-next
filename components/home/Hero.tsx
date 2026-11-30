@@ -64,16 +64,16 @@ export default function Hero({ categories, priority = true }: { categories: Comm
     <section className="st-hero" id="hero">
       <div className="st-wrap">
         <div className="st-hero__type">
-          <div className="st-eyebrow fade f1">Our Collections</div>
+          <div className="st-eyebrow">Our Collections</div>
           <h1 className="st-hero__title">
             <span className="ln"><span>Textile Treasure</span></span>
           </h1>
-          <p className="st-hero__sub fade f2">
+          <p className="st-hero__sub">
             Unveiling fabrics from tradition to trend that define culture and style.
           </p>
         </div>
 
-        <div className="st-plates fade f4">
+        <div className="st-plates">
           <div className="st-plates__row" ref={row}>
             {heroPlates.map((p) => (
               <Link key={p.cls} href={categoryHref(p.slug)} className={`st-plate ${p.cls} ph`}>
@@ -84,7 +84,7 @@ export default function Hero({ categories, priority = true }: { categories: Comm
           </div>
         </div>
 
-        <div className="st-hero__strip fade f4">
+        <div className="st-hero__strip">
           {/* Two copies so the marquee loops seamlessly; the second is hidden from screen readers and tabbing. */}
           <div className="st-hero__track" data-marquee style={{ "--n": heroSwatches.length } as React.CSSProperties}>
             {[0, 1].map((copy) =>
