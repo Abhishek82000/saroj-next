@@ -1,4 +1,4 @@
-import { CraftRail, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
+import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade tissue boxes";
 
@@ -17,7 +17,7 @@ const BUYERS = [
 ];
 
 /** /handmade-tissue-boxes — soft and playful on mint: a fabric box with a billowing tissue, the custom options pulled out like sheets. */
-export default function TissueBoxesPage({ name, showCategory, handiCats }: CraftPageProps) {
+export default function TissueBoxesPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cx">
       {/* ================= HERO — the box and its tissue ================= */}
@@ -103,6 +103,9 @@ export default function TissueBoxesPage({ name, showCategory, handiCats }: Craft
           </ul>
         </div>
       </section>
+
+      <CraftMore slug={slug} />
+
 
       <CraftEnquiry product={PRODUCT} tone="teal" kicker="Wholesale enquiries" title={<>Reach out to <em>our team</em></>}>
         <p>Explore available designs and discuss your requirements directly with our team.</p>

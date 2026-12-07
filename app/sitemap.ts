@@ -3,6 +3,7 @@ import { getAllProducts } from "@/lib/home";
 import { categoryHref } from "@/lib/nav";
 import { site } from "@/lib/site";
 import { apiFetch } from "@/lib/api";
+import { CRAFT_SLUGS } from "@/lib/craftPages";
 
 /** Rebuilt at most hourly. */
 export const revalidate = 3600;
@@ -58,6 +59,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add("/about", 0.5, "monthly");
   add("/contact", 0.4, "monthly");
   add("/faq", 0.4, "monthly");
+  /* The handmade landing pages: product pages in all but name, so above the API's 0.4 for /{page}. */
+  CRAFT_SLUGS.forEach((slug) => add(`/${slug}`, 0.7, "weekly"));
 
   const api = await getSitemapData();
   if (api) {

@@ -1,6 +1,6 @@
 import FabricPicker from "./FabricPicker";
 import { DeskOrganiser } from "./drawings";
-import { CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
+import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade desk organisers";
 
@@ -12,7 +12,7 @@ const BUSINESSES = ["Retail Stores", "Corporate Buyers", "Gift Shops", "Wholesal
 const CUSTOM = ["Fabric", "Prints", "Design patterns", "Quantity"];
 
 /** /handmade-desk-organisers — a blueprint workbench: the organiser drawn with callouts, a swatch strip, a print picker, the businesses as fabric-fronted drawers. */
-export default function DeskOrganisersPage({ name, showCategory, handiCats }: CraftPageProps) {
+export default function DeskOrganisersPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cd">
       {/* ================= HERO — the blueprint ================= */}
@@ -35,8 +35,8 @@ export default function DeskOrganisersPage({ name, showCategory, handiCats }: Cr
           </div>
 
           <div className="cd-draw" aria-hidden="true">
-            <span className="cd-draw__swatch cd-draw__swatch--a" style={fab(print("mustard").src)} />
-            <span className="cd-draw__swatch cd-draw__swatch--b" style={fab(print("madder").src)} />
+            <PrintImg p={print("mustard")} context={PRODUCT} className="cd-draw__swatch cd-draw__swatch--a" eager />
+            <PrintImg p={print("madder")} context={PRODUCT} className="cd-draw__swatch cd-draw__swatch--b" eager />
             <DeskOrganiser src={print("indigo").src} />
             <span className="cd-call cd-call--a">Hand-printed textiles</span>
             <span className="cd-call cd-call--b">Carefully selected materials</span>
@@ -48,8 +48,8 @@ export default function DeskOrganisersPage({ name, showCategory, handiCats }: Cr
 
       {/* ================= TRADITION × CONTEMPORARY — over a strip of prints ================= */}
       <section className="cd-blend">
-        <div className="cd-strip" aria-hidden="true">
-          {PRINTS.map((p) => <span key={p.id} style={fab(p.src)} />)}
+        <div className="cd-strip">
+          {PRINTS.map((p) => <PrintImg key={p.id} p={p} context={PRODUCT} />)}
         </div>
         <div className="cd-blend__in">
           <p className="cd-blend__text">
@@ -130,6 +130,9 @@ export default function DeskOrganisersPage({ name, showCategory, handiCats }: Cr
           </div>
         </div>
       </section>
+
+      <CraftMore slug={slug} />
+
 
       <CraftEnquiry product={PRODUCT} tone="indigo" kicker="Customised orders" title={<>Connect with us on <em>WhatsApp</em></>}>
         <p>Explore available designs, request product pictures, share customisation ideas, and enquire about wholesale pricing and order quantities.</p>

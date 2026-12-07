@@ -1,4 +1,4 @@
-import { CraftRail, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
+import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade decorative trays";
 
@@ -16,7 +16,7 @@ const BUYERS = [
 const STEPS = ["Request product images", "Discuss customisation", "Enquire about wholesale pricing", "Place your bulk order"];
 
 /** /handmade-decorative-trays — a tabletop seen from above: nested fabric trays, the buyers laid out inside a rim. */
-export default function DecorativeTraysPage({ name, showCategory, handiCats }: CraftPageProps) {
+export default function DecorativeTraysPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp ctr">
       {/* ================= HERO — nested trays, top-down ================= */}
@@ -101,6 +101,9 @@ export default function DecorativeTraysPage({ name, showCategory, handiCats }: C
           </ol>
         </div>
       </section>
+
+      <CraftMore slug={slug} />
+
 
       <CraftEnquiry product={PRODUCT} tone="terracotta" kicker="Bulk & custom orders" title={<>Connect directly on <em>WhatsApp</em></>}>
         <p>Request product images, discuss customisation, enquire about wholesale pricing, and place your bulk order.</p>

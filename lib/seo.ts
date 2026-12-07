@@ -17,6 +17,8 @@ export function pageMeta(opts: {
   description: string;
   path: string;
   image?: string;
+  /** The image's real size, when it isn't the 1200×630 assumed for page images. */
+  imageSize?: { width: number; height: number };
   imageAlt?: string;
   noIndex?: boolean;
   type?: "website" | "article";
@@ -28,7 +30,9 @@ export function pageMeta(opts: {
 }): Metadata {
   const url = abs(opts.path);
   const image = opts.image ?? site.shareImage.url;
-  const size = opts.image ? { width: 1200, height: 630 } : { width: site.shareImage.width, height: site.shareImage.height };
+  const size = opts.image
+    ? opts.imageSize ?? { width: 1200, height: 630 }
+    : { width: site.shareImage.width, height: site.shareImage.height };
   return {
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
@@ -260,6 +264,44 @@ export const collectionPageLd = (opts: {
         ...(it.image ? { image: it.image } : {}),
       })),
     },
+  };
+};
+
+/**
+ * WebPage for a content/landing page (the handmade product pages): what it is
+ * about, its main image, and its place in the site — publisher, breadcrumb and
+ * the pages it links on to.
+ */
+export const webPageLd = (opts: {
+  name: string;
+  description: string;
+  path: string;
+  about: string;
+  image: string;
+  imageAlt: string;
+  imageSize: { width: number; height: number };
+  related?: { name: string; path: string }[];
+}) => {
+  const url = abs(opts.path);
+  return {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": abs("/#website") },
+    publisher: { "@id": abs("/#organization") },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    about: { "@type": "Thing", name: opts.about },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: opts.image,
+      caption: opts.imageAlt,
+      width: opts.imageSize.width,
+      height: opts.imageSize.height,
+    },
+    ...(opts.related?.length ? { relatedLink: opts.related.map((r) => abs(r.path)) } : {}),
   };
 };
 

@@ -1,6 +1,6 @@
 import FabricPicker from "./FabricPicker";
 import { JewelleryBox } from "./drawings";
-import { CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
+import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade jewellery boxes";
 
@@ -22,7 +22,7 @@ const OPTIONS = [
 const RIBBON = ["Handmade", "Paper-based structure", "Traditional print fabrics", "100% customisation for bulk orders"];
 
 /** /handmade-jewellery-boxes-organisers — a velvet vitrine: an open box glowing on plum, a print picker, the custom options as compartments. */
-export default function JewelleryBoxesPage({ name, showCategory, handiCats }: CraftPageProps) {
+export default function JewelleryBoxesPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cj">
       {/* ================= HERO — the open box ================= */}
@@ -44,8 +44,8 @@ export default function JewelleryBoxesPage({ name, showCategory, handiCats }: Cr
 
           <div className="cj-hero__art">
             {/* two fabric swatches fanned behind the box */}
-            <span className="cj-hero__sw cj-hero__sw--a" style={fab(print("madder").src)} aria-hidden="true" />
-            <span className="cj-hero__sw cj-hero__sw--b" style={fab(print("mustard").src)} aria-hidden="true" />
+            <PrintImg p={print("madder")} context={PRODUCT} className="cj-hero__sw cj-hero__sw--a" eager />
+            <PrintImg p={print("mustard")} context={PRODUCT} className="cj-hero__sw cj-hero__sw--b" eager />
             <JewelleryBox src={print("ikat").src} />
           </div>
         </div>
@@ -60,9 +60,9 @@ export default function JewelleryBoxesPage({ name, showCategory, handiCats }: Cr
       {/* ================= A PLACE FOR EVERY PIECE ================= */}
       <section className="cj-place">
         <div className="cj-place__in">
-          <div className="cj-place__photos" aria-hidden="true">
+          <div className="cj-place__photos">
             {PRINTS.slice(0, 3).map((p, k) => (
-              <span key={p.id} className={`cj-place__ph cj-place__ph--${k}`} style={fab(p.src)} />
+              <PrintImg key={p.id} p={p} context={PRODUCT} className={`cj-place__ph cj-place__ph--${k}`} />
             ))}
           </div>
           <div className="cj-place__copy">
@@ -110,6 +110,9 @@ export default function JewelleryBoxesPage({ name, showCategory, handiCats }: Cr
           </ol>
         </div>
       </section>
+
+      <CraftMore slug={slug} />
+
 
       <CraftEnquiry product={PRODUCT} tone="plum" kicker="Retailers & wholesalers" title={<>Your signature box, <em>made by hand</em></>}>
         <p>We welcome custom design enquiries and help you explore available options to bring your ideas to life.</p>

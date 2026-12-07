@@ -648,6 +648,80 @@
 .cd-drawers__label{ display:block; width:58%; height:30px; border-radius:4px; border:3px solid #b8893d; box-sizing:border-box;
   box-shadow:inset 0 2px 4px rgba(0,0,0,.35), 0 1px 0 #fff; }
 
+/* ============================================================
+   REAL IMAGES (indexable prints) and the "more handmade pieces" links
+   ============================================================ */
+.cp-img{ display:block; max-width:none; height:auto; object-fit:cover; background:var(--paper-2); }
+/* filling a frame or a strip cell */
+.cw-salon__f > .cp-img, .cd-strip > .cp-img{ width:100%; height:100%; }
+.cd-strip > .cp-img{ min-width:0; }
+.cj-place__ph.cp-img, .cj-hero__sw.cp-img, .cd-draw__swatch.cp-img{ height:auto; }
+
+.cp-more{ padding-block:clamp(56px,9vw,112px); background:var(--paper-2); }
+.cp-more__head{ display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:0 2rem; margin-bottom:clamp(24px,4vw,40px); }
+.cp-more__head .cp-h2{ margin:0; }
+.cp-more__list{ list-style:none; margin:0; padding:0; display:grid; gap:clamp(12px,2vw,22px); grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (min-width:1000px){ .cp-more__list{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.cp-more__card{ display:flex; flex-direction:column; height:100%; border-radius:18px; overflow:hidden; background:var(--paper); color:var(--ink);
+  text-decoration:none; box-shadow:0 1px 0 var(--line), 0 18px 34px -26px rgba(28,38,48,.5); transition:transform .4s var(--ease), box-shadow .4s var(--ease); }
+.cp-more__card:hover{ transform:translateY(-4px); box-shadow:0 1px 0 var(--line), 0 26px 40px -24px rgba(28,38,48,.55); }
+.cp-more__card:focus-visible{ outline:2px solid var(--cobalt); outline-offset:3px; }
+.cp-more__ph{ display:block; aspect-ratio:4/3; overflow:hidden; }
+.cp-more__ph img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
+.cp-more__card:hover .cp-more__ph img{ transform:scale(1.06); }
+.cp-more__body{ display:flex; flex-direction:column; gap:.45rem; flex:1; padding:clamp(14px,2vw,22px); }
+.cp-more__title{ margin:0; font-family:var(--d); font-weight:400; font-size:clamp(1.05rem,1.6vw,1.3rem); line-height:1.2; }
+.cp-more__blurb{ color:var(--ink-2); font-size:.88rem; line-height:1.55; }
+.cp-more__go{ margin-top:auto; padding-top:.4rem; display:inline-flex; align-items:center; gap:.3rem; color:var(--lac);
+  font-size:.68rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+
+/* ============================================================
+   PHONES — tighter heroes, comfortable tap targets, nothing past the edge
+   ============================================================ */
+@media (max-width:600px){
+  .cj-hero__in, .ctr-hero__in, .cx-hero__in, .cd-hero__in{ min-height:0; gap:28px; }
+  .cj-hero__title, .ctr-hero__title, .cx-hero__title, .cd-hero__title, .cw-hero__title{ font-size:clamp(2.5rem,11vw,3.2rem); }
+  .cj-hero__cta, .ctr-hero__cta, .cx-hero__cta, .cd-hero__cta, .cw-hero__cta{ gap:.7rem; }
+  .cp-wa, .cp-ghost{ min-height:48px; box-sizing:border-box; padding-inline:1.3rem; }
+  .cj-hero__cta .cp-wa, .ctr-hero__cta .cp-wa, .cx-hero__cta .cp-wa, .cd-hero__cta .cp-wa, .cw-hero__cta .cp-wa{ flex:1 1 100%; justify-content:center; }
+  .cj-hero__cta .cp-ghost, .ctr-hero__cta .cp-ghost, .cx-hero__cta .cp-ghost, .cd-hero__cta .cp-ghost, .cw-hero__cta .cp-ghost{ flex:1 1 100%; justify-content:center; }
+  .cp-crumb{ font-size:.74rem; margin-bottom:1.1rem; }
+  .cp-crumb a{ padding-block:.35rem; }
+
+  .cj-box, .cd-draw, .ctr-stack, .cx-box{ width:min(100%,360px); }
+  .cj-hero__sw{ width:34%; }
+  .cw-cord{ height:200px; }
+  .cw-panel{ width:11vw; }
+  .cw-salon{ max-width:380px; }
+  .cw-room .cw-piece{ height:200px; }
+  .cw-rooms{ gap:28px 14px; }
+  .cw-style__big{ font-size:clamp(2.3rem,11vw,3.2rem); }
+  .cw-style__big span:nth-child(2){ padding-left:6vw; }
+  .cw-style__big span:nth-child(3){ padding-left:12vw; }
+
+  .cp-pick__stage{ border-radius:20px; }
+  .cp-pick__loupe{ right:-6px; bottom:-6px; width:30%; }
+  .cp-pick__wa{ width:100%; justify-content:center; }
+  .cp-pick__swname{ font-size:.6rem; }
+
+  .cj-tray__cell, .ctr-rim li{ padding:20px; }
+  /* drawers two-up so the six businesses stay one screen, not six */
+  .cd-drawers{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cd-drawers li{ padding:16px 10px 18px; gap:.7rem; font-size:1rem; }
+  .cd-drawers__label{ width:72%; height:24px; }
+  /* no room beside the organiser on a phone: keep two labels, top and bottom */
+  .cd-call--b{ display:none; }
+  .cd-strip{ grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:clamp(70px,22vw,110px); height:auto; }
+  .cd-strip > .cp-img:nth-child(n+5){ display:none; }
+  .cd-sheet__row{ grid-template-columns:92px 1fr; }
+  .cd-checks{ grid-template-columns:1fr 1fr; }
+
+  .cp-enq__cta{ flex-direction:column; }
+  .cp-enq .cp-wa{ width:100%; max-width:340px; justify-content:center; }
+  .cp-more__list{ gap:12px; }
+  .cp-more__blurb{ display:none; }
+}
+
 /* ---------------- calm for reduced motion ---------------- */
 @media (prefers-reduced-motion: reduce){
   .cw-panel, .cw-toran li, .cw-piece, .cp-ribbon__track, .cp-pick__draw, .cx-box__tissue, .cj-box__glow, .cj-spark, .cj-box__mirror::after{ animation:none!important; }

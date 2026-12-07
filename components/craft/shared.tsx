@@ -3,6 +3,8 @@ import Icon from "@/components/ui/Icon";
 import HandicraftRail from "@/components/product/HandicraftRail";
 import { site } from "@/lib/site";
 import type { HandiCat } from "@/lib/home";
+import { CRAFT_SEO, CRAFT_SLUGS, type CraftSlug } from "@/lib/craftPages";
+import type { Print } from "./prints";
 
 export { FABRIC, PRINTS, print, fab, type Print } from "./prints";
 
@@ -56,7 +58,64 @@ export function CraftRail({ show, cats }: { show: boolean; cats: HandiCat[] }) {
   return <div className="cp-rail"><HandicraftRail cats={cats} id="bazaar" /></div>;
 }
 
+/**
+ * A print photo as a real, indexable image (alt text, intrinsic size, lazy by
+ * default) — for galleries and stacks. The drawn products keep the fabric as a
+ * CSS background instead, since it's clipped to their shapes.
+ */
+export function PrintImg({ p, context, className = "", eager = false }: { p: Print; context?: string; className?: string; eager?: boolean }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={`cp-img ${className}`.trim()}
+      src={p.src}
+      alt={context ? `${p.alt} for ${context}` : p.alt}
+      width={1200}
+      height={1600}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      draggable={false}
+    />
+  );
+}
+
+/** Links on to the other handmade pages — keyword anchors, one print photo each. */
+export function CraftMore({ slug }: { slug: CraftSlug }) {
+  const others = CRAFT_SLUGS.filter((s) => s !== slug);
+  return (
+    <section className="cp-more" aria-labelledby="cp-more-title">
+      <div className="cp-more__in">
+        <header className="cp-more__head">
+          <p className="cp-kicker cp-kicker--ink">Handcrafted in Jaipur</p>
+          <h2 className="cp-h2" id="cp-more-title">More <em>handmade pieces</em></h2>
+        </header>
+        <ul className="cp-more__list">
+          {others.map((s) => {
+            const seo = CRAFT_SEO[s];
+            return (
+              <li key={s}>
+                <Link href={`/${s}`} className="cp-more__card">
+                  <span className="cp-more__ph">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={seo.image} alt={seo.imageAlt} width={1200} height={1600} loading="lazy" decoding="async" />
+                  </span>
+                  <span className="cp-more__body">
+                    <h3 className="cp-more__title">{seo.title}</h3>
+                    <span className="cp-more__blurb">{seo.blurb}</span>
+                    <span className="cp-more__go">Explore <Icon name="right" size={14} /></span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export interface CraftPageProps {
+  slug: CraftSlug;
   /** The admin's page_name, or the page's own fallback. */
   name: string;
   showCategory: boolean;

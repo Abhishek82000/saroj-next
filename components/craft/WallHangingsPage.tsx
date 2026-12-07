@@ -1,6 +1,6 @@
 import FabricPicker from "./FabricPicker";
 import { WallHanging } from "./drawings";
-import { CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
+import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade wall hangings";
 
@@ -21,7 +21,7 @@ const CORNERS = [
 const OCCASIONS = ["Housewarmings", "Weddings", "Festive celebrations", "Special occasions"];
 
 /** /handmade-wall-hangings — a limewashed gallery wall: prints swaying on a cord, a salon hang, a live print picker, a toran of occasions. */
-export default function WallHangingsPage({ name, showCategory, handiCats }: CraftPageProps) {
+export default function WallHangingsPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cw">
       {/* ================= HERO — panels on a cord ================= */}
@@ -64,12 +64,12 @@ export default function WallHangingsPage({ name, showCategory, handiCats }: Craf
       {/* ================= THE DREAM — a salon hang of prints ================= */}
       <section className="cw-dream">
         <div className="cw-dream__in">
-          <div className="cw-salon" aria-hidden="true">
-            <span className="cw-salon__f cw-salon__f--1"><span style={fab(print("ikat").src)} /></span>
-            <span className="cw-salon__f cw-salon__f--2"><span style={fab(print("lemon").src)} /></span>
-            <span className="cw-salon__f cw-salon__f--3"><span style={fab(print("indigo").src)} /></span>
-            <span className="cw-salon__f cw-salon__f--4"><span style={fab(print("melon").src)} /></span>
-            <span className="cw-salon__f cw-salon__f--5"><span style={fab(print("madder").src)} /></span>
+          <div className="cw-salon">
+            <span className="cw-salon__f cw-salon__f--1"><PrintImg p={print("ikat")} context={PRODUCT} /></span>
+            <span className="cw-salon__f cw-salon__f--2"><PrintImg p={print("lemon")} context={PRODUCT} /></span>
+            <span className="cw-salon__f cw-salon__f--3"><PrintImg p={print("indigo")} context={PRODUCT} /></span>
+            <span className="cw-salon__f cw-salon__f--4"><PrintImg p={print("melon")} context={PRODUCT} /></span>
+            <span className="cw-salon__f cw-salon__f--5"><PrintImg p={print("madder")} context={PRODUCT} /></span>
           </div>
           <div className="cw-dream__copy">
             <p className="cp-kicker cp-kicker--ink">Crafted by creative artists</p>
@@ -145,6 +145,9 @@ export default function WallHangingsPage({ name, showCategory, handiCats }: Craf
           </div>
         </div>
       </section>
+
+      <CraftMore slug={slug} />
+
 
       <CraftEnquiry product={PRODUCT} tone="madder" kicker="100% customisation" title={<>Connect with us on <em>WhatsApp</em></>}>
         <p>Connect with us on WhatsApp to browse available designs, share references, discuss quantity, pricing and more.</p>

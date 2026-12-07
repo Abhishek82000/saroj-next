@@ -64,6 +64,20 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         <article className="st-richtext" dangerouslySetInnerHTML={{ __html: post.html }} />
       </div>
 
+      {/* The product categories the post is about (productCategory), each linking to its listing. */}
+      {post.shopCategories.length > 0 && (
+        <div className="st-wrap">
+          <nav className="st-blog__shop" aria-labelledby="blog-shop-title">
+            <h2 className="st-blog__shop-title" id="blog-shop-title">Shop this story</h2>
+            <ul>
+              {post.shopCategories.map((c) => (
+                <li key={c.id}><Link href={c.href}>{c.name}<span aria-hidden="true"> →</span></Link></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+
       {post.related.length > 0 && (
         <Rail eyebrow="You might also like" heading="From the counter." items={post.related} />
       )}

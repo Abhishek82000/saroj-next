@@ -518,6 +518,8 @@ export interface BlogDetailApiResponse {
   data: {
     blog: BlogApiPost;
     related_products: BlogApiRelatedProduct[];
+    /** The product categories the post is about (blog_prod_category_id), active ones only. */
+    productCategory?: { cat_id: number; cat_name: string; cat_slug: string }[];
   };
 }
 

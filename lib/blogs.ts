@@ -6,6 +6,7 @@ import { fixImages } from "./img";
 import { adminMeta, type AdminMeta } from "./page-meta";
 import { apiFetch } from "./api";
 import { ApiUnavailableError } from "./product-api";
+import { categoryHref } from "./nav";
 
 const BLOG_IMG = (file: string | null) => (file ? `${site.api}/img/uploads/blogs/${file}` : "");
 
@@ -79,6 +80,8 @@ export interface BlogPost extends BlogSummary {
   /** Admin keywords, comma-separated. */
   keywords?: string;
   related: Product[];
+  /** The product categories the post is about, each linking to its own listing. */
+  shopCategories: { id: number; name: string; href: string }[];
   /** blog_meta_title / blog_meta_desc / blog_meta_keyword from the admin. */
   meta: AdminMeta;
 }
@@ -134,6 +137,9 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
     updated: b.updated_at || undefined,
     keywords: b.blog_meta_keyword || undefined,
     related: (json.data?.related_products ?? []).map(relatedToProduct),
+    shopCategories: (json.data?.productCategory ?? [])
+      .filter((c) => c.cat_slug && c.cat_name)
+      .map((c) => ({ id: c.cat_id, name: c.cat_name, href: categoryHref(c.cat_slug) })),
     meta: adminMeta(b.blog_meta_title, b.blog_meta_desc, b.blog_meta_keyword),
   };
 }

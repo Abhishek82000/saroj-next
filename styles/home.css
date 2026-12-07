@@ -446,6 +446,15 @@
 
 /* a single post's own page */
 .st-post__date{ color:var(--mute); font-size:.78rem; margin:.6rem 0 0; }
+/* "Shop this story": the post's product categories (productCategory), each a link to its listing. */
+.st-blog__shop{ margin:clamp(28px,5vw,48px) auto 0; max-width:820px; padding:clamp(18px,3vw,26px); border-radius:16px;
+  background:var(--paper-2); border:1px solid var(--line-2); }
+.st-blog__shop-title{ margin:0 0 .9rem; font-size:.66rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--cobalt); }
+.st-blog__shop ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.55rem; }
+.st-blog__shop a{ display:inline-flex; align-items:center; gap:.3rem; min-height:44px; box-sizing:border-box; padding:.55rem 1.05rem;
+  border-radius:999px; background:var(--paper); border:1px solid var(--line); color:var(--ink); font-size:.9rem; font-weight:600;
+  text-decoration:none; transition:background-color .25s, color .25s, border-color .25s; }
+.st-blog__shop a:hover, .st-blog__shop a:focus-visible{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
 .st-blog__hero{ aspect-ratio:16/8; border-radius:18px;}
 /* Same width as the hero image above it — narrowing this to a reading
    column looked mismatched next to the full-bleed photo. */

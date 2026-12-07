@@ -37,6 +37,9 @@ export function withAdminMeta(defaults: PageMetaOpts, admin: AdminMeta | null): 
     description: admin.description || defaults.description,
     keywords: admin.keywords || defaults.keywords,
     image: admin.image || defaults.image,
+    imageAlt: admin.image ? undefined : defaults.imageAlt,
+    /* The default image's size says nothing about an image the admin uploaded. */
+    imageSize: admin.image ? undefined : defaults.imageSize,
   });
 }
 
