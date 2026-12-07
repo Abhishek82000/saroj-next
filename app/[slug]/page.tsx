@@ -7,11 +7,20 @@ import { getStaticPage } from "@/lib/pages";
 import { site } from "@/lib/site";
 import { breadcrumbLd, graph } from "@/lib/seo";
 import { withAdminMeta } from "@/lib/page-meta";
+import { getCraftPageData, isCraftSlug } from "@/lib/craftPages";
+import { CRAFT_PAGES } from "@/components/craft";
 
 type Params = Promise<{ slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
+
+  if (isCraftSlug(slug)) {
+    const craft = CRAFT_PAGES[slug];
+    const data = await getCraftPageData(slug);
+    return withAdminMeta({ title: data.name || craft.title, description: craft.description, path: `/${slug}` }, data.meta);
+  }
+
   const page = await getStaticPage(slug);
   if (!page) return {};
 
@@ -31,6 +40,24 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
  */
 export default async function StaticPage({ params }: { params: Params }) {
   const { slug } = await params;
+
+  /* The handmade landing pages (/handmade-tissue-boxes …) have their own
+     layouts in components/craft; the admin row only drives meta and whether
+     the craft bazaar shows (page_show_category). */
+  if (isCraftSlug(slug)) {
+    const { Page, title } = CRAFT_PAGES[slug];
+    const data = await getCraftPageData(slug);
+    const name = data.name || title;
+    return (
+      <>
+        <Page name={name} showCategory={data.showCategory} categories={data.handCategories} />
+        <JsonLd data={graph([
+          breadcrumbLd([{ name: "Home", path: "/" }, { name: "Handicraft", path: "/handicraft" }, { name, path: `/${slug}` }]),
+        ])} />
+      </>
+    );
+  }
+
   const page = await getStaticPage(slug);
   if (!page) notFound();
 

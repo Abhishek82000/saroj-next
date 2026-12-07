@@ -448,9 +448,21 @@ export interface PageDataApiResponse {
     page_meta_desc?: string | null;
     page_meta_keyword?: string | null;
     page_header_image?: string | null;
+    /** 1 when the admin wants the craft bazaar (handicraft categories) shown on this page. */
+    page_show_category?: number | string | null;
   } | null;
+  /** The handicraft categories, raw ar_category rows — drawn when page_show_category is 1. */
+  handcategories?: PageDataHandCategory[];
   /** Base URL for page_header_image file names. */
   imgUrl?: string | null;
+}
+
+export interface PageDataHandCategory {
+  cat_id: number;
+  cat_name: string;
+  cat_slug: string;
+  cat_image?: string | null;
+  cat_cdn_url?: string | null;
 }
 
 export interface BlogApiCategory {
