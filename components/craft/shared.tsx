@@ -1,27 +1,10 @@
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
-import CraftHouse from "@/components/home/CraftHouse";
+import HandicraftRail from "@/components/product/HandicraftRail";
 import { site } from "@/lib/site";
-import type { CommonFeaturedCategory } from "@/lib/types";
+import type { HandiCat } from "@/lib/home";
 
-const CDN = "https://saroj-textile-store.b-cdn.net/category/";
-
-/** The house's own print fabrics (category photographs), used as the "cloth" wrapped round the CSS-built products. */
-export const FABRIC = {
-  ajrakh: CDN + "17934477967332.webp",
-  jaipur: CDN + "17934407095820.webp",
-  kalamkari: CDN + "17934469044951.webp",
-  garden: CDN + "17934447436525.webp",
-  jugal: CDN + "17934453928552.webp",
-  paisley: CDN + "17934465371734.webp",
-} as const;
-
-/** `style` for an element wrapped in one of the fabrics. */
-export const fab = (src: string, pos = "center"): React.CSSProperties => ({
-  backgroundImage: `url(${src})`,
-  backgroundSize: "cover",
-  backgroundPosition: pos,
-});
+export { FABRIC, PRINTS, print, fab, type Print } from "./prints";
 
 /** A WhatsApp chat with the enquiry already typed. */
 export const waLink = (product: string) =>
@@ -67,15 +50,16 @@ export function CraftEnquiry({ product, tone, kicker, title, children }: {
   );
 }
 
-/** The home page's craft bazaar, when the admin switched it on for this page. */
-export function CraftBazaar({ show, categories }: { show: boolean; categories: CommonFeaturedCategory[] }) {
-  if (!show || categories.length === 0) return null;
-  return <div id="crafts" className="cp-bazaar"><CraftHouse categories={categories} /></div>;
+/** The handicraft rail (paper and quilted lanes), when the admin switched it on for this page. */
+export function CraftRail({ show, cats }: { show: boolean; cats: HandiCat[] }) {
+  if (!show || cats.length === 0) return null;
+  return <div className="cp-rail"><HandicraftRail cats={cats} id="bazaar" /></div>;
 }
 
 export interface CraftPageProps {
   /** The admin's page_name, or the page's own fallback. */
   name: string;
   showCategory: boolean;
-  categories: CommonFeaturedCategory[];
+  /** The handicraft categories for HandicraftRail (empty unless showCategory). */
+  handiCats: HandiCat[];
 }

@@ -1,29 +1,27 @@
-import { CraftBazaar, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
+import FabricPicker from "./FabricPicker";
+import { WallHanging } from "./drawings";
+import { CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade wall hangings";
 
-/** The hanging panels across the hero: fabric, length, and how far each swings. */
-const PANELS = [
-  { src: FABRIC.ajrakh, h: 62, shape: "flag" },
-  { src: FABRIC.garden, h: 82, shape: "scroll" },
-  { src: FABRIC.jugal, h: 54, shape: "tassel" },
-  { src: FABRIC.kalamkari, h: 92, shape: "scroll" },
-  { src: FABRIC.paisley, h: 58, shape: "flag" },
-  { src: FABRIC.jaipur, h: 76, shape: "tassel" },
-  { src: FABRIC.ajrakh, h: 50, shape: "flag" },
-];
+/** The hero's bunting: one panel per print, each with its own length and cut. */
+const PANELS = PRINTS.map((p, i) => ({
+  src: p.src,
+  h: [62, 84, 56, 92, 60, 78, 52][i],
+  shape: (["flag", "scroll", "tassel", "scroll", "flag", "tassel", "flag"] as const)[i],
+}));
 
 const CORNERS = [
-  { name: "Entrance", src: FABRIC.jaipur },
-  { name: "Bedroom", src: FABRIC.garden },
-  { name: "Living room", src: FABRIC.kalamkari },
-  { name: "Workspace", src: FABRIC.paisley },
+  { name: "Entrance", src: print("indigo").src },
+  { name: "Bedroom", src: print("grey").src },
+  { name: "Living room", src: print("ikat").src },
+  { name: "Workspace", src: print("mustard").src },
 ];
 
 const OCCASIONS = ["Housewarmings", "Weddings", "Festive celebrations", "Special occasions"];
 
-/** /handmade-wall-hangings — a limewashed gallery wall: panels swaying on a cord, rooms hung as frames, a toran of occasions. */
-export default function WallHangingsPage({ name, showCategory, categories }: CraftPageProps) {
+/** /handmade-wall-hangings — a limewashed gallery wall: prints swaying on a cord, a salon hang, a live print picker, a toran of occasions. */
+export default function WallHangingsPage({ name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cw">
       {/* ================= HERO — panels on a cord ================= */}
@@ -63,13 +61,16 @@ export default function WallHangingsPage({ name, showCategory, categories }: Cra
         </div>
       </section>
 
-      {/* ================= THE DREAM ================= */}
+      {/* ================= THE DREAM — a salon hang of prints ================= */}
       <section className="cw-dream">
         <div className="cw-dream__in">
-          <figure className="cw-frame" aria-hidden="true">
-            <span className="cw-frame__nail" />
-            <span className="cw-frame__mat"><span className="cw-frame__art" style={fab(FABRIC.kalamkari)} /></span>
-          </figure>
+          <div className="cw-salon" aria-hidden="true">
+            <span className="cw-salon__f cw-salon__f--1"><span style={fab(print("ikat").src)} /></span>
+            <span className="cw-salon__f cw-salon__f--2"><span style={fab(print("lemon").src)} /></span>
+            <span className="cw-salon__f cw-salon__f--3"><span style={fab(print("indigo").src)} /></span>
+            <span className="cw-salon__f cw-salon__f--4"><span style={fab(print("melon").src)} /></span>
+            <span className="cw-salon__f cw-salon__f--5"><span style={fab(print("madder").src)} /></span>
+          </div>
           <div className="cw-dream__copy">
             <p className="cp-kicker cp-kicker--ink">Crafted by creative artists</p>
             <p className="cw-dream__quote">
@@ -96,8 +97,7 @@ export default function WallHangingsPage({ name, showCategory, categories }: Cra
           <ul className="cw-rooms">
             {CORNERS.map((c, i) => (
               <li className="cw-room" key={c.name} style={{ "--i": i } as React.CSSProperties}>
-                <span className="cw-room__string" aria-hidden="true" />
-                <span className="cw-room__art" style={fab(c.src)} aria-hidden="true" />
+                <WallHanging src={c.src} className="cw-room__piece" />
                 <span className="cw-room__name">{c.name}</span>
               </li>
             ))}
@@ -105,6 +105,13 @@ export default function WallHangingsPage({ name, showCategory, categories }: Cra
           <p className="cw-decor__foot">Whether it’s your entrance, bedroom, living room or your workspace; our wall hangings bring colours and creativity to your wall.</p>
         </div>
       </section>
+
+      {/* ================= YOUR COLOURS — live picker ================= */}
+      <FabricPicker kind="hanging" product={PRODUCT} initial="madder" kicker="Your Colours" title={<>Hang it in <em>your print</em></>}>
+        <p className="cp-prose">
+          From colourful fabric patterns to product designs — pick a print to see it on the wall.
+        </p>
+      </FabricPicker>
 
       {/* ================= GIFTING — a toran of occasions ================= */}
       <section className="cw-gift">
@@ -143,7 +150,7 @@ export default function WallHangingsPage({ name, showCategory, categories }: Cra
         <p>Connect with us on WhatsApp to browse available designs, share references, discuss quantity, pricing and more.</p>
       </CraftEnquiry>
 
-      <CraftBazaar show={showCategory} categories={categories} />
+      <CraftRail show={showCategory} cats={handiCats} />
     </main>
   );
 }

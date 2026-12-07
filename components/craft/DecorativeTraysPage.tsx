@@ -1,4 +1,4 @@
-import { CraftBazaar, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
+import { CraftRail, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade decorative trays";
 
@@ -16,7 +16,7 @@ const BUYERS = [
 const STEPS = ["Request product images", "Discuss customisation", "Enquire about wholesale pricing", "Place your bulk order"];
 
 /** /handmade-decorative-trays — a tabletop seen from above: nested fabric trays, the buyers laid out inside a rim. */
-export default function DecorativeTraysPage({ name, showCategory, categories }: CraftPageProps) {
+export default function DecorativeTraysPage({ name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp ctr">
       {/* ================= HERO — nested trays, top-down ================= */}
@@ -106,7 +106,7 @@ export default function DecorativeTraysPage({ name, showCategory, categories }: 
         <p>Request product images, discuss customisation, enquire about wholesale pricing, and place your bulk order.</p>
       </CraftEnquiry>
 
-      <CraftBazaar show={showCategory} categories={categories} />
+      <CraftRail show={showCategory} cats={handiCats} />
     </main>
   );
 }

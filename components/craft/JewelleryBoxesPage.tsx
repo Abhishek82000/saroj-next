@@ -1,12 +1,10 @@
-import { CraftBazaar, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
+import FabricPicker from "./FabricPicker";
+import { JewelleryBox } from "./drawings";
+import { CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade jewellery boxes";
 
 const OPTIONS = [
-  {
-    title: "Fabric of your choice",
-    text: "With our proven experience in textiles, we provide limitless options in prints, colours, and patterns to choose from for your unique product.",
-  },
   {
     title: "Customised Designs",
     text: "Being in the handicraft market, if you are tired of seeing the same products everywhere and have a unique idea or pattern of your own, we welcome custom design enquiries and help you explore available options to bring your ideas to life.",
@@ -21,8 +19,10 @@ const OPTIONS = [
   },
 ];
 
-/** /handmade-jewellery-boxes-organisers — a velvet vitrine: an open box glowing on plum, its compartments carrying the custom options. */
-export default function JewelleryBoxesPage({ name, showCategory, categories }: CraftPageProps) {
+const RIBBON = ["Handmade", "Paper-based structure", "Traditional print fabrics", "100% customisation for bulk orders"];
+
+/** /handmade-jewellery-boxes-organisers — a velvet vitrine: an open box glowing on plum, a print picker, the custom options as compartments. */
+export default function JewelleryBoxesPage({ name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cj">
       {/* ================= HERO — the open box ================= */}
@@ -38,41 +38,55 @@ export default function JewelleryBoxesPage({ name, showCategory, categories }: C
             </p>
             <div className="cj-hero__cta">
               <WaButton product={PRODUCT} className="cp-wa--brass" />
-              <a className="cp-ghost" href="#make-it-yours">Make it yours</a>
+              <a className="cp-ghost" href="#prints">Choose a print</a>
             </div>
           </div>
 
-          <div className="cj-box" aria-hidden="true">
-            <span className="cj-box__glow" />
-            <div className="cj-box__lid" style={fab(FABRIC.kalamkari)}><span className="cj-box__mirror" /></div>
-            <div className="cj-box__body" style={fab(FABRIC.kalamkari, "30% 70%")}>
-              <div className="cj-box__tray">
-                <span className="cj-cell"><i className="cj-ring" /><i className="cj-ring cj-ring--b" /></span>
-                <span className="cj-cell"><i className="cj-drop" /><i className="cj-drop cj-drop--b" /></span>
-                <span className="cj-cell cj-cell--wide"><i className="cj-chain" /></span>
-                <span className="cj-cell"><i className="cj-stud" /><i className="cj-stud cj-stud--b" /><i className="cj-stud cj-stud--c" /></span>
-                <span className="cj-cell"><i className="cj-ring cj-ring--c" /></span>
-              </div>
-            </div>
-            <span className="cj-spark cj-spark--1" /><span className="cj-spark cj-spark--2" /><span className="cj-spark cj-spark--3" />
+          <div className="cj-hero__art">
+            {/* two fabric swatches fanned behind the box */}
+            <span className="cj-hero__sw cj-hero__sw--a" style={fab(print("madder").src)} aria-hidden="true" />
+            <span className="cj-hero__sw cj-hero__sw--b" style={fab(print("mustard").src)} aria-hidden="true" />
+            <JewelleryBox src={print("ikat").src} />
           </div>
         </div>
       </section>
+
+      <div className="cp-ribbon cp-ribbon--plum" aria-hidden="true">
+        <div className="cp-ribbon__track">
+          {[...RIBBON, ...RIBBON, ...RIBBON, ...RIBBON].map((r, k) => <span key={k}>{r}</span>)}
+        </div>
+      </div>
 
       {/* ================= A PLACE FOR EVERY PIECE ================= */}
       <section className="cj-place">
         <div className="cj-place__in">
-          <ul className="cj-place__tags" aria-label="Made for">
-            <li>Earrings</li><li>Rings</li><li>Small accessories</li>
-          </ul>
-          <p className="cj-place__text">
-            Made with creativity and beautiful prints and colours, these boxes offer lovely ways to organise your jewellery. For your favourite earrings, rings, and other small accessories, these boxes provide space to keep your items so you can find your smallest piece of jewellery in time.
-          </p>
-          <p className="cj-place__sign">
-            These attractive handcrafted boxes are perfect for turning simple storage into <em>displays worth showcasing.</em>
-          </p>
+          <div className="cj-place__photos" aria-hidden="true">
+            {PRINTS.slice(0, 3).map((p, k) => (
+              <span key={p.id} className={`cj-place__ph cj-place__ph--${k}`} style={fab(p.src)} />
+            ))}
+          </div>
+          <div className="cj-place__copy">
+            <ul className="cj-place__tags" aria-label="Made for">
+              <li>Earrings</li><li>Rings</li><li>Small accessories</li>
+            </ul>
+            <p className="cj-place__text">
+              Made with creativity and beautiful prints and colours, these boxes offer lovely ways to organise your jewellery. For your favourite earrings, rings, and other small accessories, these boxes provide space to keep your items so you can find your smallest piece of jewellery in time.
+            </p>
+            <p className="cj-place__sign">
+              These attractive handcrafted boxes are perfect for turning simple storage into <em>displays worth showcasing.</em>
+            </p>
+          </div>
         </div>
       </section>
+
+      {/* ================= FABRIC OF YOUR CHOICE — live picker ================= */}
+      <div id="prints">
+        <FabricPicker kind="box" product={PRODUCT} kicker="01 · Fabric of your choice" title={<>Wrap it in <em>your print</em></>}>
+          <p className="cp-prose">
+            With our proven experience in textiles, we provide limitless options in prints, colours, and patterns to choose from for your unique product.
+          </p>
+        </FabricPicker>
+      </div>
 
       {/* ================= MADE TO MATCH YOUR STYLE — the compartments ================= */}
       <section className="cj-style" id="make-it-yours">
@@ -86,9 +100,9 @@ export default function JewelleryBoxesPage({ name, showCategory, categories }: C
           </header>
 
           <ol className="cj-tray">
-            {OPTIONS.map((o, i) => (
+            {OPTIONS.map((o, k) => (
               <li className="cj-tray__cell" key={o.title}>
-                <span className="cj-tray__no">{String(i + 1).padStart(2, "0")}</span>
+                <span className="cj-tray__no">{String(k + 2).padStart(2, "0")}</span>
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
               </li>
@@ -101,7 +115,7 @@ export default function JewelleryBoxesPage({ name, showCategory, categories }: C
         <p>We welcome custom design enquiries and help you explore available options to bring your ideas to life.</p>
       </CraftEnquiry>
 
-      <CraftBazaar show={showCategory} categories={categories} />
+      <CraftRail show={showCategory} cats={handiCats} />
     </main>
   );
 }

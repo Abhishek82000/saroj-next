@@ -451,7 +451,7 @@ export interface PageDataApiResponse {
     /** 1 when the admin wants the craft bazaar (handicraft categories) shown on this page. */
     page_show_category?: number | string | null;
   } | null;
-  /** The handicraft categories, raw ar_category rows — drawn when page_show_category is 1. */
+  /** The handicraft categories, raw ar_category rows (unused here: the page's rail reads /api/home's, which carry cat_handi_type). */
   handcategories?: PageDataHandCategory[];
   /** Base URL for page_header_image file names. */
   imgUrl?: string | null;

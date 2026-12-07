@@ -9,6 +9,7 @@ import { breadcrumbLd, graph } from "@/lib/seo";
 import { withAdminMeta } from "@/lib/page-meta";
 import { getCraftPageData, isCraftSlug } from "@/lib/craftPages";
 import { CRAFT_PAGES } from "@/components/craft";
+import { getHomeData } from "@/lib/home";
 
 type Params = Promise<{ slug: string }>;
 
@@ -48,9 +49,11 @@ export default async function StaticPage({ params }: { params: Params }) {
     const { Page, title } = CRAFT_PAGES[slug];
     const data = await getCraftPageData(slug);
     const name = data.name || title;
+    /* The rail's lanes need cat_handi_type, which only /api/home carries (as on /shop). */
+    const handiCats = data.showCategory ? (await getHomeData()).handicraftCats : [];
     return (
       <>
-        <Page name={name} showCategory={data.showCategory} categories={data.handCategories} />
+        <Page name={name} showCategory={data.showCategory} handiCats={handiCats} />
         <JsonLd data={graph([
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Handicraft", path: "/handicraft" }, { name, path: `/${slug}` }]),
         ])} />
