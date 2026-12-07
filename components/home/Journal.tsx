@@ -25,7 +25,7 @@ export default function Journal({ posts }: { posts: BlogSummary[] }) {
             {shown.map((p) => (
               <a key={p.id} href={`/blog/${p.slug}`} className="st-post">
                 <div className="st-post__ph ph">
-                  <Photo src={p.image} alt={p.name} sizes="380px" />
+                  <Photo fit="contain" src={p.image} alt={p.name} sizes="380px" />
                 </div>
                 <div className="st-post__body">
                   {p.category && <span className="st-post__kind">{p.category}</span>}

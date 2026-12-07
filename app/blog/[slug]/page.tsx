@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       {post.image && (
         <div className="st-wrap">
           <div className="st-blog__hero ph">
-            <Photo src={post.image} alt={post.name} sizes="(max-width:900px) 100vw, 900px" priority />
+            <Photo fit="contain" src={post.image} alt={post.name} sizes="(max-width:900px) 100vw, 900px" priority />
           </div>
         </div>
       )}

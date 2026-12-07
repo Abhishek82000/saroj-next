@@ -73,7 +73,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
               {featured && (
                 <Link href={`/blog/${featured.slug}`} className="st-blog__feature">
                   <div className="st-blog__feature-ph ph">
-                    <Photo src={featured.image} alt={featured.name} sizes="(max-width:860px) 100vw, 640px" priority />
+                    <Photo fit="contain" src={featured.image} alt={featured.name} sizes="(max-width:860px) 100vw, 640px" priority />
                   </div>
                   <div className="st-blog__feature-body">
                     {featured.category && <span className="st-post__kind">{featured.category}</span>}
@@ -89,7 +89,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                   {rest.map((p) => (
                     <Link key={p.id} href={`/blog/${p.slug}`} className="st-post">
                       <div className="st-post__ph ph">
-                        <Photo src={p.image} alt={p.name} sizes="(max-width:640px) 100vw, 320px" />
+                        <Photo fit="contain" src={p.image} alt={p.name} sizes="(max-width:640px) 100vw, 320px" />
                       </div>
                       <div className="st-post__body">
                         {p.category && <span className="st-post__kind">{p.category}</span>}
@@ -117,7 +117,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                 <div className="st-blog__recent">
                   {recent.map((p) => (
                     <Link key={p.id} href={`/blog/${p.slug}`} className="st-blog__recent-item">
-                      <span className="st-blog__recent-ph ph"><Photo src={p.image} alt={p.name} sizes="52px" /></span>
+                      <span className="st-blog__recent-ph ph"><Photo fit="contain" src={p.image} alt={p.name} sizes="52px" /></span>
                       <span>{p.name}</span>
                     </Link>
                   ))}

@@ -13,9 +13,10 @@ import { useState } from "react";
  * needs taking stays visible rather than silently breaking.
  */
 export default function Photo({
-  src, alt, note, sizes = "(max-width:900px) 50vw, 300px", priority, className,
+  src, alt, note, sizes = "(max-width:900px) 50vw, 300px", priority, className, fit = "cover",
 }: {
   src: string; alt: string; note?: string; sizes?: string; priority?: boolean; className?: string;
+  fit?: "cover" | "contain" | "fill";
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -27,6 +28,6 @@ export default function Photo({
 
   return (
     <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={className}
-      onError={() => setFailed(true)} style={{ objectFit: "cover" }} />
+      onError={() => setFailed(true)} style={{ objectFit: fit }} />
   );
 }
