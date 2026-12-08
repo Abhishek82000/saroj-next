@@ -60,13 +60,13 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         </div>
       )}
 
-      <div className="st-wrap" style={{ paddingTop:"0" }}>
+      <div className="st-wrap" style={{ paddingTop:"20px" }}>
         <article className="st-richtext" dangerouslySetInnerHTML={{ __html: post.html }} />
       </div>
 
       {/* The product categories the post is about (productCategory), each linking to its listing. */}
       {post.shopCategories.length > 0 && (
-        <div className="st-wrap">
+        <div className="st-wrap mb-5">
           <nav className="st-blog__shop" aria-labelledby="blog-shop-title">
             <h2 className="st-blog__shop-title" id="blog-shop-title">Shop this story</h2>
             <ul>
