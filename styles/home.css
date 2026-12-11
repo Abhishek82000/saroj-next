@@ -397,7 +397,7 @@
           box-shadow:0 14px 30px -18px rgba(16,24,32,.32); transition:transform .45s var(--ease), box-shadow .45s var(--ease); }
 .st-post:hover{ transform:translateY(-6px); box-shadow:0 28px 46px -22px rgba(16,24,32,.42); }
 .st-post:hover img{ transform:scale(1.06); }
-.st-post__ph{ aspect-ratio:16/10; }
+.st-post__ph{ aspect-ratio:16/9; }
 .st-post__body{ padding:1rem 1.1rem 1.25rem; display:flex; flex-direction:column; flex:1; }
 .st-post__kind{ font-size:.56rem; letter-spacing:.2em; text-transform:uppercase; color:var(--cobalt); font-weight:700; }
 .st-post h3{ font-family:var(--d); font-size:1.16rem; margin:.5rem 0 0; line-height:1.24; }
@@ -415,7 +415,7 @@
                     box-shadow:0 14px 30px -18px rgba(16,24,32,.32); transition:box-shadow .45s var(--ease); }
 .st-blog__feature:hover{ box-shadow:0 28px 46px -22px rgba(16,24,32,.42); }
 .st-blog__feature:hover img{ transform:scale(1.05); }
-.st-blog__feature-ph{ aspect-ratio:21/9; }
+.st-blog__feature-ph{ aspect-ratio:16/9; }
 .st-blog__feature-body{ padding:1.4rem 1.5rem clamp(1.4rem,3vw,1.8rem); }
 .st-blog__feature-body h2{ font-family:var(--d); font-weight:400; font-size:clamp(1.3rem,3vw,1.7rem);
                             line-height:1.2; margin:.5rem 0 0; }
@@ -455,7 +455,7 @@
   border-radius:999px; background:var(--paper); border:1px solid var(--line); color:var(--ink); font-size:.9rem; font-weight:600;
   text-decoration:none; transition:background-color .25s, color .25s, border-color .25s; }
 .st-blog__shop a:hover, .st-blog__shop a:focus-visible{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
-.st-blog__hero{ aspect-ratio:16/8; border-radius:18px;}
+.st-blog__hero{ aspect-ratio:16/9; border-radius:18px;}
 /* Same width as the hero image above it — narrowing this to a reading
    column looked mismatched next to the full-bleed photo. */
 .st-blog__body{ padding:clamp(24px,4vw,38px) 0 0; }
