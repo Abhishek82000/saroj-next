@@ -52,6 +52,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   /* The storefront's own pages. */
   add("/", 1, "daily");
   add("/shop", 0.9, "daily");
+  /* Listings with no category row behind them (ProductApiController VIRTUAL_CATEGORIES), so the API never sends them. */
+  add("/shop/all-fabrics", 0.8, "daily");
+  add("/shop/all-handicrafts", 0.8, "daily");
   add("/handicraft", 0.8, "weekly");
   add("/wholesale-fabric", 0.8, "weekly");
   add("/wholesale-fabric/shop", 0.7, "daily");
