@@ -8,7 +8,7 @@ import type { RefPhoto } from "./prints";
  */
 export function RefImg({ p, className = "", eager = false }: { p: RefPhoto; className?: string; eager?: boolean }) {
   return (
-    <figure className={`cp-ref ${className}`.trim()}>
+    <figure className={`cp-ref ${className}`.trim()} style={{ aspectRatio: `${p.w} / ${p.h}` }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         className="cp-ref__img"

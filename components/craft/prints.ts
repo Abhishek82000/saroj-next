@@ -1,16 +1,5 @@
-const CATEGORY = "https://saroj-textile-store.b-cdn.net/category/";
 const PRODUCTS = "https://saroj-textile-store.b-cdn.net/products/";
 const MEDIA = "https://saroj-textile-store.b-cdn.net/media/";
-
-/** The house's own print fabrics (category photographs), used as the "cloth" wrapped round the CSS-built products. */
-export const FABRIC = {
-  ajrakh: CATEGORY + "17934477967332.webp",
-  jaipur: CATEGORY + "17934407095820.webp",
-  kalamkari: CATEGORY + "17934469044951.webp",
-  garden: CATEGORY + "17934447436525.webp",
-  jugal: CATEGORY + "17934453928552.webp",
-  paisley: CATEGORY + "17934465371734.webp",
-} as const;
 
 export interface Print { id: string; name: string; src: string; /** Alt text: what the photo shows. */ alt: string }
 
@@ -62,12 +51,3 @@ export const REF_PHOTOS = {
     landscape("tb-4", "1796001761696-vptjdm4l.webp", "Print fabric tissue boxes for living rooms and offices"),
   ],
 } satisfies Record<string, RefPhoto[]>;
-
-export const print = (id: string) => PRINTS.find((p) => p.id === id) ?? PRINTS[0];
-
-/** `style` for an element wrapped in one of the fabrics. */
-export const fab = (src: string, pos = "center"): React.CSSProperties => ({
-  backgroundImage: `url(${src})`,
-  backgroundSize: "cover",
-  backgroundPosition: pos,
-});

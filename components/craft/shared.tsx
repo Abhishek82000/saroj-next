@@ -4,10 +4,11 @@ import HandicraftRail from "@/components/product/HandicraftRail";
 import { site } from "@/lib/site";
 import type { HandiCat } from "@/lib/home";
 import { CRAFT_SEO, CRAFT_SLUGS, type CraftSlug } from "@/lib/craftPages";
-import type { Print, RefPhoto } from "./prints";
+import type { RefPhoto } from "./prints";
 import { RefImg } from "./RefImg";
+import { PRINTS as PRINT_LIST } from "./prints";
 
-export { FABRIC, PRINTS, REF_PHOTOS, print, fab, type Print, type RefPhoto } from "./prints";
+export { PRINTS, REF_PHOTOS, type Print, type RefPhoto } from "./prints";
 export { RefImg } from "./RefImg";
 
 /** A WhatsApp chat with the enquiry already typed. */
@@ -60,24 +61,55 @@ export function CraftRail({ show, cats }: { show: boolean; cats: HandiCat[] }) {
   return <div className="cp-rail"><HandicraftRail cats={cats} id="bazaar" /></div>;
 }
 
-/**
- * A print photo as a real, indexable image (alt text, intrinsic size, lazy by
- * default) — for galleries and stacks. The drawn products keep the fabric as a
- * CSS background instead, since it's clipped to their shapes.
- */
-export function PrintImg({ p, context, className = "", eager = false }: { p: Print; context?: string; className?: string; eager?: boolean }) {
+
+/** A hero’s picture: one large reference photo, with a second smaller one overlapping its corner. */
+export function HeroPhotos({ main, alt, className = "" }: { main: RefPhoto; alt?: RefPhoto; className?: string }) {
+  const wide = main.w > main.h;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={`cp-img ${className}`.trim()}
-      src={p.src}
-      alt={context ? `${p.alt} for ${context}` : p.alt}
-      width={1200}
-      height={1600}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      draggable={false}
-    />
+    <div className={`cp-hero-ph${wide ? " cp-hero-ph--wide" : ""} ${className}`.trim()}>
+      <RefImg p={main} eager className="cp-hero-ph__main" />
+      {alt && <RefImg p={alt} eager className="cp-hero-ph__alt" />}
+    </div>
+  );
+}
+
+/**
+ * The prints a piece can be made in: a reference photo of the made piece beside the shop’s print
+ * fabrics (real fabric photographs, cropped into the cloth), and a WhatsApp button for the enquiry.
+ */
+export function PrintRange({ photo, product, kicker, title, children }: {
+  photo: RefPhoto;
+  product: string;
+  kicker: string;
+  title: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className="cp-prints">
+      <div className="cp-prints__in">
+        <div className="cp-prints__photo">
+          <RefImg p={photo} />
+        </div>
+        <div className="cp-prints__copy">
+          <p className="cp-kicker cp-kicker--ink">{kicker}</p>
+          <h2 className="cp-h2">{title}</h2>
+          {children}
+          <ul className="cp-prints__grid">
+            {PRINT_LIST.map((p) => (
+              <li key={p.id}>
+                <span className="cp-prints__sw">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.src} alt={`${p.alt} for ${product}`} width={1200} height={1600} loading="lazy" decoding="async" />
+                </span>
+                <span className="cp-prints__name">{p.name}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="cp-prints__note">{PRINT_LIST.length} prints shown, with many more on request</p>
+          <WaButton product={product} label="Ask about a print" />
+        </div>
+      </div>
+    </section>
   );
 }
 

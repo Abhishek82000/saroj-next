@@ -1,4 +1,4 @@
-import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, CraftGallery, FABRIC, REF_PHOTOS, WaButton, fab, type CraftPageProps } from "./shared";
+import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, CraftGallery, HeroPhotos, REF_PHOTOS, WaButton, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade tissue boxes";
 
@@ -16,11 +16,11 @@ const BUYERS = [
   "Event planners and bulk gifting buyers",
 ];
 
-/** /handmade-tissue-boxes — soft and playful on mint: a fabric box with a billowing tissue, the custom options pulled out like sheets. */
+/** /handmade-tissue-boxes — soft and playful on mint: the boxes in photographs, the custom options as sheets. */
 export default function TissueBoxesPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cx">
-      {/* ================= HERO — the box and its tissue ================= */}
+      {/* ================= HERO ================= */}
       <section className="cx-hero">
         <div className="cx-hero__in">
           <div className="cx-hero__copy">
@@ -36,13 +36,7 @@ export default function TissueBoxesPage({ slug, name, showCategory, handiCats }:
             </div>
           </div>
 
-          <div className="cx-box" aria-hidden="true">
-            <span className="cx-box__tissue"><i /><i /><i /></span>
-            <span className="cx-box__top" style={fab(FABRIC.jaipur)}><span className="cx-box__slot" /></span>
-            <span className="cx-box__front" style={fab(FABRIC.jaipur, "40% 60%")} />
-            <span className="cx-box__side" style={fab(FABRIC.jaipur, "80% 40%")} />
-            <span className="cx-box__shadow" />
-          </div>
+          <HeroPhotos main={REF_PHOTOS.tissueBoxes[1]} alt={REF_PHOTOS.tissueBoxes[0]} />
         </div>
       </section>
 
@@ -75,7 +69,7 @@ export default function TissueBoxesPage({ slug, name, showCategory, handiCats }:
         <p className="cp-prose">Rectangular and oval boxes in florals, block prints and checks: designs to start from, each made to order in the fabric you choose.</p>
       </CraftGallery>
 
-      {/* ================= BULK — the sheets ================= */}
+      {/* ================= BULK ================= */}
       <section className="cx-bulk" id="bulk">
         <div className="cx-bulk__in">
           <h2 className="cx-bulk__title">

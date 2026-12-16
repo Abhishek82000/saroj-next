@@ -1,6 +1,4 @@
-import FabricPicker from "./FabricPicker";
-import { DeskOrganiser } from "./drawings";
-import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftGallery, CraftRail, PRINTS, REF_PHOTOS, WaButton, fab, print, type CraftPageProps } from "./shared";
+import { CraftMore, CraftCrumb, CraftEnquiry, CraftGallery, CraftRail, HeroPhotos, PrintRange, REF_PHOTOS, WaButton, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade desk organisers";
 
@@ -11,11 +9,11 @@ const BUSINESSES = ["Retail Stores", "Corporate Buyers", "Gift Shops", "Wholesal
 
 const CUSTOM = ["Fabric", "Prints", "Design patterns", "Quantity"];
 
-/** /handmade-desk-organisers — a blueprint workbench: the organiser drawn with callouts, a swatch strip, a print picker, the businesses as fabric-fronted drawers. */
+/** /handmade-desk-organisers — a blueprint workbench: the organisers in photographs with callouts, the prints, the businesses as drawers. */
 export default function DeskOrganisersPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cd">
-      {/* ================= HERO — the blueprint ================= */}
+      {/* ================= HERO ================= */}
       <section className="cd-hero">
         <div className="cd-hero__in">
           <div className="cd-hero__copy">
@@ -34,23 +32,19 @@ export default function DeskOrganisersPage({ slug, name, showCategory, handiCats
             </div>
           </div>
 
-          <div className="cd-draw" aria-hidden="true">
-            <PrintImg p={print("mustard")} context={PRODUCT} className="cd-draw__swatch cd-draw__swatch--a" eager />
-            <PrintImg p={print("madder")} context={PRODUCT} className="cd-draw__swatch cd-draw__swatch--b" eager />
-            <DeskOrganiser src={print("indigo").src} />
-            <span className="cd-call cd-call--a">Hand-printed textiles</span>
-            <span className="cd-call cd-call--b">Carefully selected materials</span>
-            <span className="cd-call cd-call--c">Contemporary design</span>
+          <div className="cd-hero__art">
+            <HeroPhotos main={REF_PHOTOS.deskOrganisers[1]} alt={REF_PHOTOS.deskOrganisers[0]} />
+            <ul className="cd-calls">
+              <li>Hand-printed textiles</li>
+              <li>Carefully selected materials</li>
+              <li>Contemporary design</li>
+            </ul>
           </div>
         </div>
-        <div className="cd-ruler" aria-hidden="true" />
       </section>
 
-      {/* ================= TRADITION × CONTEMPORARY — over a strip of prints ================= */}
+      {/* ================= TRADITION × CONTEMPORARY ================= */}
       <section className="cd-blend">
-        <div className="cd-strip">
-          {PRINTS.map((p) => <PrintImg key={p.id} p={p} context={PRODUCT} />)}
-        </div>
         <div className="cd-blend__in">
           <p className="cd-blend__text">
             Wrapped in hand-printed textiles and crafted from carefully selected materials, each organiser combines <em>traditional Indian textile techniques</em> with <em>practical contemporary design.</em>
@@ -92,14 +86,14 @@ export default function DeskOrganisersPage({ slug, name, showCategory, handiCats
 
       {/* ================= PICK A PRINT ================= */}
       <div id="prints">
-        <FabricPicker kind="desk" product={PRODUCT} initial="indigo" kicker="Hand-printed textiles" title={<>Your desk, <em>your print</em></>}>
+        <PrintRange photo={REF_PHOTOS.deskOrganisers[0]} product={PRODUCT} kicker="Hand-printed textiles" title={<>Your desk, <em>your print</em></>}>
           <p className="cp-prose">
             Each organiser is wrapped in hand-printed textiles. Pick a print to see it on the organiser.
           </p>
-        </FabricPicker>
+        </PrintRange>
       </div>
 
-      {/* ================= A GREAT ADDITION — the drawers ================= */}
+      {/* ================= A GREAT ADDITION ================= */}
       <section className="cd-range">
         <div className="cd-range__in">
           <header>
@@ -109,8 +103,7 @@ export default function DeskOrganisersPage({ slug, name, showCategory, handiCats
           <ul className="cd-drawers">
             {BUSINESSES.map((b, k) => (
               <li key={b}>
-                <span className="cd-drawers__label" style={fab(PRINTS[k % PRINTS.length].src)} aria-hidden="true" />
-                <span className="cd-drawers__pull" aria-hidden="true" />
+                <span className="cd-drawers__no" aria-hidden="true">{String(k + 1).padStart(2, "0")}</span>
                 {b}
               </li>
             ))}

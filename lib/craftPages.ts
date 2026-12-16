@@ -72,7 +72,7 @@ export interface CraftSeo {
   keywords: string;
   /** What the page is about, for the WebPage node's `about`. */
   about: string;
-  /** Share / primary image: one of the print photos (1200×1600). */
+  /** Share / primary image: one of the page's reference photos. */
   image: string;
   imageAlt: string;
   /** One line for the "more handmade pieces" links. */
@@ -88,7 +88,7 @@ export const CRAFT_SEO: Record<CraftSlug, CraftSeo> = {
     keywords: "handmade tissue boxes, fabric tissue box, fabric covered tissue box, decorative tissue box, wholesale tissue boxes, custom tissue box, tissue box for car, Jaipur handicraft",
     about: "Fabric-covered handmade tissue boxes",
     image: PRINT + "1796001739354-p1mhax3b.webp",
-    imageAlt: "Lemon slice print cotton fabric used for handmade tissue boxes",
+    imageAlt: "Fabric-covered tissue boxes in pink floral, indigo and block prints",
     blurb: "Everyday functionality with creativity, in fabric-wrapped cardboard.",
   },
   "handmade-desk-organisers": {
@@ -98,7 +98,7 @@ export const CRAFT_SEO: Record<CraftSlug, CraftSeo> = {
     keywords: "handmade desk organiser, fabric desk organiser, pen stand, stationery organiser, corporate gifting desk organiser, wholesale desk organisers, custom desk organiser, Jaipur handicraft",
     about: "Fabric-covered handmade desk organisers",
     image: PRINT + "1796001869614-thn7oflm.webp",
-    imageAlt: "Indigo floral buti print cotton fabric used for handmade desk organisers",
+    imageAlt: "Fabric-covered desk organiser with a drawer, beside a scalloped pen holder",
     blurb: "Traditional Indian textile techniques with practical contemporary design.",
   },
   "handmade-decorative-trays": {
@@ -108,7 +108,7 @@ export const CRAFT_SEO: Record<CraftSlug, CraftSeo> = {
     keywords: "handmade decorative trays, fabric covered trays, decorative wall trays, cardboard trays, wholesale decorative trays, gifting trays, home decor trays, Jaipur handicraft",
     about: "Fabric-covered handmade decorative trays",
     image: PRINT + "1796001946397-qgbistb9.webp",
-    imageAlt: "Mustard motif print cotton fabric used for handmade decorative trays",
+    imageAlt: "Pink gingham, floral and block-print fabric-covered decorative trays",
     blurb: "Practical utility with attractive designs, chosen with 30 years in textiles.",
   },
   "handmade-wall-hangings": {
@@ -118,7 +118,7 @@ export const CRAFT_SEO: Record<CraftSlug, CraftSeo> = {
     keywords: "handmade wall hangings, fabric wall hanging, wall decor, handmade wall decor, housewarming gift, wedding gift, custom wall hanging, wholesale wall hangings, Jaipur handicraft",
     about: "Handmade fabric wall hangings",
     image: PRINT + "1796002114203-ordsjxar.webp",
-    imageAlt: "Red circles print cotton fabric used for handmade wall hangings",
+    imageAlt: "Handcrafted fabric wall decor piece",
     blurb: "Colour, creativity and handmade charm for every wall of your home.",
   },
   "handmade-jewellery-boxes-organisers": {
@@ -128,7 +128,7 @@ export const CRAFT_SEO: Record<CraftSlug, CraftSeo> = {
     keywords: "handmade jewellery box, jewellery organiser, fabric jewellery box, earring organiser, ring box, wholesale jewellery boxes, custom jewellery box, Jaipur handicraft",
     about: "Fabric-covered handmade jewellery boxes and organisers",
     image: PRINT + "1796001260419-mfyfkbiz.webp",
-    imageAlt: "Multicolour ikat print cotton fabric used for handmade jewellery boxes",
+    imageAlt: "Floral print jewellery box with necklace hooks and a pull-out drawer",
     blurb: "A beautiful place for your earrings, rings and small accessories.",
   },
 };

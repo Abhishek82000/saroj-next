@@ -1,64 +1,34 @@
-import FabricPicker from "./FabricPicker";
-import { WallHanging } from "./drawings";
+import Icon from "@/components/ui/Icon";
 import SalonWall from "./SalonWall";
-import { CraftMore, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, REF_PHOTOS, WaButton, fab, print, type CraftPageProps } from "./shared";
+import { CraftMore, CraftCrumb, CraftEnquiry, CraftRail, HeroPhotos, PrintRange, REF_PHOTOS, RefImg, WaButton, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade wall hangings";
 
-/** The hero's bunting: one panel per print, each with its own length and cut, zoomed into the cloth past the photo backdrop. */
-const PANELS = PRINTS.map((p, i) => ({
-  src: p.src,
-  h: [62, 84, 56, 92, 60, 78, 52][i],
-  shape: (["flag", "scroll", "tassel", "scroll", "flag", "tassel", "flag"] as const)[i],
-}));
+const WH = REF_PHOTOS.wallHangings;
 
-const CORNERS = [
-  { name: "Entrance", src: print("indigo").src },
-  { name: "Bedroom", src: print("grey").src },
-  { name: "Living room", src: print("ikat").src },
-  { name: "Workspace", src: print("mustard").src },
-];
+const CORNERS = ["Entrance", "Bedroom", "Living room", "Workspace"];
 
 const OCCASIONS = ["Housewarmings", "Weddings", "Festive celebrations", "Special occasions"];
 
-/** /handmade-wall-hangings — a limewashed gallery wall: prints swaying on a cord, a salon hang, a live print picker, a toran of occasions. */
+/** /handmade-wall-hangings — a limewashed gallery wall: reference photos up front, a salon hang, the prints, a toran of occasions. */
 export default function WallHangingsPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cw">
-      {/* ================= HERO — panels on a cord ================= */}
+      {/* ================= HERO ================= */}
       <section className="cw-hero">
-        <div className="cw-cord" aria-hidden="true">
-          <svg className="cw-cord__line" viewBox="0 0 1000 60" preserveAspectRatio="none">
-            <path d="M0 8 Q500 70 1000 8" />
-          </svg>
-          <div className="cw-cord__panels">
-            {PANELS.map((p, i) => {
-              /* Hang each panel where the cord is: the path is a quadratic dip,
-                 y = 8 + 124·t·(1−t) px across a 60px-tall SVG, and space-around
-                 centres panel i at t = (i + ½) / n. */
-              const t = (i + 0.5) / PANELS.length;
-              const y = 8 + 124 * t * (1 - t) - 2;
-              return (
-                <span
-                  key={i}
-                  className={`cw-panel cw-panel--${p.shape}`}
-                  style={{ "--h": `${p.h}%`, "--y": `${y.toFixed(1)}px`, "--i": i, ...fab(p.src), backgroundSize: "230%" } as React.CSSProperties}
-                />
-              );
-            })}
+        <div className="cw-hero__in">
+          <div className="cw-hero__copy">
+            <CraftCrumb name={name} />
+            <h1 className="cw-hero__title">Handmade Wall <em>Hangings</em></h1>
+            <p className="cw-hero__lede">
+              What about people visiting your house and suddenly starting to stare at a colourful decorated wall? That’s what our ideas were while designing our handmade wall hangings.
+            </p>
+            <div className="cw-hero__cta">
+              <WaButton product={PRODUCT} />
+              <a className="cp-ghost cp-ghost--ink" href="#your-design">Your design</a>
+            </div>
           </div>
-        </div>
-
-        <div className="cw-hero__copy">
-          <CraftCrumb name={name} />
-          <h1 className="cw-hero__title">Handmade Wall <em>Hangings</em></h1>
-          <p className="cw-hero__lede">
-            What about people visiting your house and suddenly starting to stare at a colourful decorated wall? That’s what our ideas were while designing our handmade wall hangings.
-          </p>
-          <div className="cw-hero__cta">
-            <WaButton product={PRODUCT} />
-            <a className="cp-ghost cp-ghost--ink" href="#your-design">Your design</a>
-          </div>
+          <HeroPhotos main={WH[0]} alt={WH[1]} />
         </div>
       </section>
 
@@ -92,11 +62,10 @@ export default function WallHangingsPage({ slug, name, showCategory, handiCats }
 
           <p className="cw-decor__lead">We make our designs to suit every corner of your home</p>
           <ul className="cw-rooms">
-            {CORNERS.map((c, i) => (
-              <li className="cw-room" key={c.name} style={{ "--i": i } as React.CSSProperties}>
-                <WallHanging src={c.src} className="cw-room__piece" />
-                <span className="cw-room__floor" aria-hidden="true" />
-                <span className="cw-room__name">{c.name}</span>
+            {CORNERS.map((c) => (
+              <li className="cw-room" key={c}>
+                <span className="cw-room__icon" aria-hidden="true"><Icon name="home" size={26} /></span>
+                <span className="cw-room__name">{c}</span>
               </li>
             ))}
           </ul>
@@ -105,11 +74,11 @@ export default function WallHangingsPage({ slug, name, showCategory, handiCats }
       </section>
 
       {/* ================= YOUR COLOURS — live picker ================= */}
-      <FabricPicker kind="hanging" product={PRODUCT} initial="madder" kicker="Your Colours" title={<>Hang it in <em>your print</em></>}>
+      <PrintRange photo={WH[2]} product={PRODUCT} kicker="Your Colours" title={<>Hang it in <em>your print</em></>}>
         <p className="cp-prose">
           From colourful fabric patterns to product designs — pick a print to see it on the wall.
         </p>
-      </FabricPicker>
+      </PrintRange>
 
       {/* ================= GIFTING — a toran of occasions ================= */}
       <section className="cw-gift">
@@ -131,8 +100,8 @@ export default function WallHangingsPage({ slug, name, showCategory, handiCats }
             <span>Your Design</span>
           </h2>
           <div className="cw-style__row">
-            <div className="cw-style__art" aria-hidden="true">
-              <WallHanging src={print("ikat").src} />
+            <div className="cw-style__art">
+              <RefImg p={WH[4]} />
             </div>
             <div className="cw-style__body">
               <p className="cp-prose">

@@ -1,6 +1,4 @@
-import FabricPicker from "./FabricPicker";
-import { JewelleryBox } from "./drawings";
-import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, REF_PHOTOS, RefImg, WaButton, print, type CraftPageProps } from "./shared";
+import { CraftMore, CraftCrumb, CraftEnquiry, CraftRail, HeroPhotos, PrintRange, REF_PHOTOS, RefImg, WaButton, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade jewellery boxes";
 
@@ -21,11 +19,13 @@ const OPTIONS = [
 
 const RIBBON = ["Handmade", "Paper-based structure", "Traditional print fabrics", "100% customisation for bulk orders"];
 
-/** /handmade-jewellery-boxes-organisers — a velvet vitrine: an open box glowing on plum, a print picker, the custom options as compartments. */
+const [BOX_A, BOX_B, BOX_C] = REF_PHOTOS.jewellery;
+
+/** /handmade-jewellery-boxes-organisers — a velvet vitrine: the boxes on plum, the prints they come in, the custom options as compartments. */
 export default function JewelleryBoxesPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp cj">
-      {/* ================= HERO — the open box ================= */}
+      {/* ================= HERO ================= */}
       <section className="cj-hero">
         <div className="cj-hero__in">
           <div className="cj-hero__copy">
@@ -42,20 +42,13 @@ export default function JewelleryBoxesPage({ slug, name, showCategory, handiCats
             </div>
           </div>
 
-          <div className="cj-hero__art">
-            {/* two fabric swatches fanned behind the box */}
-            <PrintImg p={print("madder")} context={PRODUCT} className="cj-hero__sw cj-hero__sw--a" eager />
-            <PrintImg p={print("mustard")} context={PRODUCT} className="cj-hero__sw cj-hero__sw--b" eager />
-            <JewelleryBox src={print("ikat").src} />
-          </div>
+          <HeroPhotos main={BOX_A} alt={BOX_B} />
         </div>
       </section>
 
-      <div className="cp-ribbon cp-ribbon--plum" aria-hidden="true">
-        <div className="cp-ribbon__track">
-          {[...RIBBON, ...RIBBON, ...RIBBON, ...RIBBON].map((r, k) => <span key={k}>{r}</span>)}
-        </div>
-      </div>
+      <ul className="cp-ribbon cp-ribbon--plum">
+        {RIBBON.map((r) => <li key={r}>{r}</li>)}
+      </ul>
 
       {/* ================= A PLACE FOR EVERY PIECE ================= */}
       <section className="cj-place">
@@ -79,13 +72,13 @@ export default function JewelleryBoxesPage({ slug, name, showCategory, handiCats
         </div>
       </section>
 
-      {/* ================= FABRIC OF YOUR CHOICE — live picker ================= */}
+      {/* ================= FABRIC OF YOUR CHOICE ================= */}
       <div id="prints">
-        <FabricPicker kind="box" product={PRODUCT} kicker="01 · Fabric of your choice" title={<>Wrap it in <em>your print</em></>}>
+        <PrintRange photo={BOX_C} product={PRODUCT} kicker="01 · Fabric of your choice" title={<>Wrap it in <em>your print</em></>}>
           <p className="cp-prose">
             With our proven experience in textiles, we provide limitless options in prints, colours, and patterns to choose from for your unique product.
           </p>
-        </FabricPicker>
+        </PrintRange>
       </div>
 
       {/* ================= MADE TO MATCH YOUR STYLE — the compartments ================= */}

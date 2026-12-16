@@ -1,4 +1,4 @@
-import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, CraftGallery, FABRIC, REF_PHOTOS, WaButton, fab, type CraftPageProps } from "./shared";
+import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, CraftGallery, HeroPhotos, REF_PHOTOS, WaButton, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade decorative trays";
 
@@ -15,11 +15,11 @@ const BUYERS = [
 
 const STEPS = ["Request product images", "Discuss customisation", "Enquire about wholesale pricing", "Place your bulk order"];
 
-/** /handmade-decorative-trays — a tabletop seen from above: nested fabric trays, the buyers laid out inside a rim. */
+/** /handmade-decorative-trays — the trays in photographs, the buyers laid out inside a rim. */
 export default function DecorativeTraysPage({ slug, name, showCategory, handiCats }: CraftPageProps) {
   return (
     <main id="main" className="cp ctr">
-      {/* ================= HERO — nested trays, top-down ================= */}
+      {/* ================= HERO ================= */}
       <section className="ctr-hero">
         <div className="ctr-hero__in">
           <div className="ctr-hero__copy">
@@ -35,11 +35,7 @@ export default function DecorativeTraysPage({ slug, name, showCategory, handiCat
             </div>
           </div>
 
-          <div className="ctr-stack" aria-hidden="true">
-            <span className="ctr-tray ctr-tray--lg" style={fab(FABRIC.ajrakh)}><span className="ctr-tray__floor" /></span>
-            <span className="ctr-tray ctr-tray--md" style={fab(FABRIC.garden)}><span className="ctr-tray__floor" /></span>
-            <span className="ctr-tray ctr-tray--sm" style={fab(FABRIC.jugal)}><span className="ctr-tray__floor" /></span>
-          </div>
+          <HeroPhotos main={REF_PHOTOS.trays[2]} alt={REF_PHOTOS.trays[0]} />
         </div>
       </section>
 
