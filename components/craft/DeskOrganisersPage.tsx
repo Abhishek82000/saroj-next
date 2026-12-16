@@ -1,6 +1,6 @@
 import FabricPicker from "./FabricPicker";
 import { DeskOrganiser } from "./drawings";
-import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
+import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftGallery, CraftRail, PRINTS, REF_PHOTOS, WaButton, fab, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade desk organisers";
 
@@ -84,6 +84,11 @@ export default function DeskOrganisersPage({ slug, name, showCategory, handiCats
           </dl>
         </div>
       </section>
+
+      {/* ================= DESIGN REFERENCES ================= */}
+      <CraftGallery photos={REF_PHOTOS.deskOrganisers} title={<>On the <em>desk</em></>}>
+        <p className="cp-prose">Organisers with compartments and drawers, and pen holders to match: designs to start from, each made to order in your print.</p>
+      </CraftGallery>
 
       {/* ================= PICK A PRINT ================= */}
       <div id="prints">

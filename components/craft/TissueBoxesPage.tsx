@@ -1,4 +1,4 @@
-import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
+import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, CraftGallery, FABRIC, REF_PHOTOS, WaButton, fab, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade tissue boxes";
 
@@ -69,6 +69,11 @@ export default function TissueBoxesPage({ slug, name, showCategory, handiCats }:
           </p>
         </div>
       </section>
+
+      {/* ================= DESIGN REFERENCES ================= */}
+      <CraftGallery photos={REF_PHOTOS.tissueBoxes} title={<>Boxes for <em>every room</em></>} wide>
+        <p className="cp-prose">Rectangular and oval boxes in florals, block prints and checks: designs to start from, each made to order in the fabric you choose.</p>
+      </CraftGallery>
 
       {/* ================= BULK — the sheets ================= */}
       <section className="cx-bulk" id="bulk">

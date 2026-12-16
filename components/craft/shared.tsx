@@ -4,9 +4,11 @@ import HandicraftRail from "@/components/product/HandicraftRail";
 import { site } from "@/lib/site";
 import type { HandiCat } from "@/lib/home";
 import { CRAFT_SEO, CRAFT_SLUGS, type CraftSlug } from "@/lib/craftPages";
-import type { Print } from "./prints";
+import type { Print, RefPhoto } from "./prints";
+import { RefImg } from "./RefImg";
 
-export { FABRIC, PRINTS, print, fab, type Print } from "./prints";
+export { FABRIC, PRINTS, REF_PHOTOS, print, fab, type Print, type RefPhoto } from "./prints";
+export { RefImg } from "./RefImg";
 
 /** A WhatsApp chat with the enquiry already typed. */
 export const waLink = (product: string) =>
@@ -76,6 +78,33 @@ export function PrintImg({ p, context, className = "", eager = false }: { p: Pri
       decoding="async"
       draggable={false}
     />
+  );
+}
+
+/** A section of design-reference photos for a handmade page. */
+export function CraftGallery({ photos, kicker = "Design references", title, children, wide = false }: {
+  photos: RefPhoto[];
+  kicker?: string;
+  title: React.ReactNode;
+  children?: React.ReactNode;
+  /** Landscape photos: fewer, wider tiles. */
+  wide?: boolean;
+}) {
+  return (
+    <section className="cp-gallery">
+      <div className="cp-gallery__in">
+        <header className="cp-gallery__head">
+          <p className="cp-kicker cp-kicker--ink">{kicker}</p>
+          <h2 className="cp-h2">{title}</h2>
+          {children}
+        </header>
+        <ul className={`cp-gallery__grid${wide ? " cp-gallery__grid--wide" : ""}`}>
+          {photos.map((p) => (
+            <li key={p.id}><RefImg p={p} /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

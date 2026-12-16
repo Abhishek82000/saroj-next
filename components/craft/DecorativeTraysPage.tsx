@@ -1,4 +1,4 @@
-import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, FABRIC, WaButton, fab, type CraftPageProps } from "./shared";
+import { CraftMore, CraftRail, CraftCrumb, CraftEnquiry, CraftGallery, FABRIC, REF_PHOTOS, WaButton, fab, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade decorative trays";
 
@@ -51,6 +51,11 @@ export default function DecorativeTraysPage({ slug, name, showCategory, handiCat
           </p>
         </div>
       </section>
+
+      {/* ================= DESIGN REFERENCES ================= */}
+      <CraftGallery photos={REF_PHOTOS.trays} title={<>Trays in <em>every shape</em></>}>
+        <p className="cp-prose">Hexagons, ovals, scalloped rounds and nested sets: a few designs to start from. Every tray is made to order in the fabric you choose.</p>
+      </CraftGallery>
 
       {/* ================= 30 YEARS ================= */}
       <section className="ctr-years">

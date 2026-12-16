@@ -1,6 +1,6 @@
 import FabricPicker from "./FabricPicker";
 import { JewelleryBox } from "./drawings";
-import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, print, type CraftPageProps } from "./shared";
+import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, REF_PHOTOS, RefImg, WaButton, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade jewellery boxes";
 
@@ -61,8 +61,8 @@ export default function JewelleryBoxesPage({ slug, name, showCategory, handiCats
       <section className="cj-place">
         <div className="cj-place__in">
           <div className="cj-place__photos">
-            {PRINTS.slice(0, 3).map((p, k) => (
-              <PrintImg key={p.id} p={p} context={PRODUCT} className={`cj-place__ph cj-place__ph--${k}`} />
+            {REF_PHOTOS.jewellery.map((p, k) => (
+              <RefImg key={p.id} p={p} className={`cj-place__ph cj-place__ph--${k}`} />
             ))}
           </div>
           <div className="cj-place__copy">

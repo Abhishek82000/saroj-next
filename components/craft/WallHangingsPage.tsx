@@ -1,10 +1,11 @@
 import FabricPicker from "./FabricPicker";
 import { WallHanging } from "./drawings";
-import { CraftMore, PrintImg, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, WaButton, fab, print, type CraftPageProps } from "./shared";
+import SalonWall from "./SalonWall";
+import { CraftMore, CraftCrumb, CraftEnquiry, CraftRail, PRINTS, REF_PHOTOS, WaButton, fab, print, type CraftPageProps } from "./shared";
 
 const PRODUCT = "handmade wall hangings";
 
-/** The hero's bunting: one panel per print, each with its own length and cut. */
+/** The hero's bunting: one panel per print, each with its own length and cut, zoomed into the cloth past the photo backdrop. */
 const PANELS = PRINTS.map((p, i) => ({
   src: p.src,
   h: [62, 84, 56, 92, 60, 78, 52][i],
@@ -41,7 +42,7 @@ export default function WallHangingsPage({ slug, name, showCategory, handiCats }
                 <span
                   key={i}
                   className={`cw-panel cw-panel--${p.shape}`}
-                  style={{ "--h": `${p.h}%`, "--y": `${y.toFixed(1)}px`, "--i": i, ...fab(p.src) } as React.CSSProperties}
+                  style={{ "--h": `${p.h}%`, "--y": `${y.toFixed(1)}px`, "--i": i, ...fab(p.src), backgroundSize: "230%" } as React.CSSProperties}
                 />
               );
             })}
@@ -61,15 +62,11 @@ export default function WallHangingsPage({ slug, name, showCategory, handiCats }
         </div>
       </section>
 
-      {/* ================= THE DREAM — a salon hang of prints ================= */}
+      {/* ================= THE DREAM — a salon hang of reference pieces ================= */}
       <section className="cw-dream">
         <div className="cw-dream__in">
-          <div className="cw-salon">
-            <span className="cw-salon__f cw-salon__f--1"><PrintImg p={print("ikat")} context={PRODUCT} /></span>
-            <span className="cw-salon__f cw-salon__f--2"><PrintImg p={print("lemon")} context={PRODUCT} /></span>
-            <span className="cw-salon__f cw-salon__f--3"><PrintImg p={print("indigo")} context={PRODUCT} /></span>
-            <span className="cw-salon__f cw-salon__f--4"><PrintImg p={print("melon")} context={PRODUCT} /></span>
-            <span className="cw-salon__f cw-salon__f--5"><PrintImg p={print("madder")} context={PRODUCT} /></span>
+          <div className="cw-wall">
+            <SalonWall photos={REF_PHOTOS.wallHangings} />
           </div>
           <div className="cw-dream__copy">
             <p className="cp-kicker cp-kicker--ink">Crafted by creative artists</p>
@@ -98,6 +95,7 @@ export default function WallHangingsPage({ slug, name, showCategory, handiCats }
             {CORNERS.map((c, i) => (
               <li className="cw-room" key={c.name} style={{ "--i": i } as React.CSSProperties}>
                 <WallHanging src={c.src} className="cw-room__piece" />
+                <span className="cw-room__floor" aria-hidden="true" />
                 <span className="cw-room__name">{c.name}</span>
               </li>
             ))}
@@ -132,16 +130,21 @@ export default function WallHangingsPage({ slug, name, showCategory, handiCats }
             <span><em>Your Colours,</em></span>
             <span>Your Design</span>
           </h2>
-          <div className="cw-style__body">
-            <p className="cp-prose">
-              Why choose all those regular wall hangings when you can customise them to suit your vibe? We provide 100% customisation to suit your requirements.
-            </p>
-            <ul className="cw-style__list">
-              <li>Fabric colours &amp; patterns</li>
-              <li>Decor designs</li>
-              <li>Quantity</li>
-            </ul>
-            <p className="cp-prose">We are open to customisation enquiries and would love to explore your ideas.</p>
+          <div className="cw-style__row">
+            <div className="cw-style__art" aria-hidden="true">
+              <WallHanging src={print("ikat").src} />
+            </div>
+            <div className="cw-style__body">
+              <p className="cp-prose">
+                Why choose all those regular wall hangings when you can customise them to suit your vibe? We provide 100% customisation to suit your requirements.
+              </p>
+              <ul className="cw-style__list">
+                <li>Fabric colours &amp; patterns</li>
+                <li>Decor designs</li>
+                <li>Quantity</li>
+              </ul>
+              <p className="cp-prose">We are open to customisation enquiries and would love to explore your ideas.</p>
+            </div>
           </div>
         </div>
       </section>
