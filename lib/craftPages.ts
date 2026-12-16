@@ -60,7 +60,7 @@ export async function getCraftPageData(slug: CraftSlug): Promise<CraftPageData> 
   }
 }
 
-const PRINT = "https://saroj-textile-store.b-cdn.net/products/";
+const PRINT = "https://saroj-textile-store.b-cdn.net/media/";
 
 export interface CraftSeo {
   /** The page's name: H1, breadcrumb, link text. */
