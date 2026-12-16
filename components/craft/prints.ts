@@ -15,12 +15,12 @@ export interface Print { id: string; name: string; src: string; /** Alt text: wh
 
 /** Seven print fabrics from the shop floor (1200×1600 product photos), offered as the cloth a piece can be wrapped in. */
 export const PRINTS: Print[] = [
-  { id: "ikat", name: "Multicolour Ikat", src: PRODUCTS + "33341786596450.webp", alt: "Multicolour ikat print cotton fabric" },
-  { id: "indigo", name: "Indigo Floral Buti", src: PRODUCTS + "43211790927274.webp", alt: "Indigo floral buti print cotton fabric" },
-  { id: "mustard", name: "Mustard Motif", src: PRODUCTS + "89191794644151.webp", alt: "Mustard motif print cotton fabric" },
+  { id: "ikat", name: "Multicolour Ikat", src: PRODUCTS + "1796001260419-mfyfkbiz.webp", alt: "Multicolour ikat print cotton fabric" },
+  { id: "indigo", name: "Indigo Floral Buti", src: PRODUCTS + "1796001869614-thn7oflm.webp", alt: "Indigo floral buti print cotton fabric" },
+  { id: "mustard", name: "Mustard Motif", src: PRODUCTS + "1796001946397-qgbistb9.webp", alt: "Mustard motif print cotton fabric" },
   { id: "madder", name: "Red Circles", src: PRODUCTS + "86581794648269.webp", alt: "Red circles print cotton fabric" },
   { id: "grey", name: "Grey Floral", src: PRODUCTS + "1961778056237.webp", alt: "Grey floral print cotton fabric" },
-  { id: "lemon", name: "Lemon Slice", src: PRODUCTS + "95871789818973.webp", alt: "Lemon slice print cotton fabric" },
+  { id: "lemon", name: "Lemon Slice", src: PRODUCTS + "1796001739354-p1mhax3b.webp", alt: "Lemon slice print cotton fabric" },
   { id: "melon", name: "Watermelon Check", src: PRODUCTS + "78091789818905.webp", alt: "Watermelon check print cotton fabric" },
 ];
 
