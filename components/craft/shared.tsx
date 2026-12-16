@@ -91,7 +91,7 @@ export function CraftGallery({ photos, kicker = "Design references", title, chil
   wide?: boolean;
 }) {
   return (
-    <section className="cp-gallery">
+    <section className={`cp-gallery${photos.length <= 2 ? " cp-gallery--split" : ""}`}>
       <div className="cp-gallery__in">
         <header className="cp-gallery__head">
           <p className="cp-kicker cp-kicker--ink">{kicker}</p>
