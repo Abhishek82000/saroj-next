@@ -211,7 +211,8 @@ export default function BuyBox({ p, detail }: { p: Product; detail?: ProductDeta
         ) : null
       )}
 
-      {detail?.promo && (
+      {/* Today's deal is a retail promo only — never on the wholesale page. */}
+      {!wholesale && detail?.promo && (
         <Countdown seconds={detail.promo.seconds_remaining} code={detail.promo.code}
           description={detail.promo.description} />
       )}
