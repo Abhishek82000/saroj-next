@@ -15,6 +15,40 @@ class ArTransactions extends Model
     }
 
     /**
+     * `$order->cart_offer_amount` — rupees the cart milestone ("Cart Side Bar
+     * Offer") took off a retail order. It isn't stored on its own, so it is
+     * what's left: items + shipping − coupon − amount charged.
+     */
+    public function getCartOfferAmountAttribute(): float
+    {
+        if ((int) $this->trans_is_wholesale === 1 || $this->items->isEmpty()) {
+            return 0.0;
+        }
+        $off = $this->items->sum(fn ($i) => (float) $i->td_item_total)
+            + (float) $this->trans_shipping_amount
+            - (float) $this->trans_coupon_dis_amt
+            - (float) $this->trans_amt;
+
+        return $off >= 0.5 ? round($off, 2) : 0.0; // under 50 paise is rounding
+    }
+
+    /** `$order->offer_used` — which offers an order used, in words, for the admin. */
+    public function getOfferUsedAttribute(): string
+    {
+        $used = [];
+        if ($this->cart_offer_amount > 0) {
+            $used[] = 'Cart Side Bar Offer';
+        }
+        if ($this->trans_coupon_code) {
+            $promo = ArPromos::find($this->trans_coupon_id);
+            $kind = !$promo ? 'Coupon' : ((int) $promo->promo_type === 1 ? 'Weekly coupon' : 'General coupon');
+            $used[] = $kind . ' ' . $this->trans_coupon_code;
+        }
+
+        return $used ? implode(' + ', $used) : 'No offer';
+    }
+
+    /**
      * Gateway payloads carry text like "₹100 off" in offer descriptions. The
      * column may not be utf8mb4, and one such character used to make MySQL
      * reject the whole "mark paid" write. Stored as plain-ASCII JSON instead
