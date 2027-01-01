@@ -368,7 +368,7 @@ export default function CheckoutView() {
           <aside className="st-co__side">
             <h2>Your order</h2>
             {lines}
-            {!wholesale && <CouponBox offers={offers} compact />}
+            {!wholesale && <CouponBox offers={offers} compact weekly />}
             <Totals subtotal={subtotal} wholesale={wholesale} server={totals} offers={offers} charges={charges} checkout />
 
             <div className="st-pay" role="radiogroup" aria-label="Payment method">

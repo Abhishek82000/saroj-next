@@ -93,6 +93,10 @@ export interface OfferCard {
   eligible?: boolean;
   short_by?: number;
   saves?: number;
+  /** Only on `CartOffers.weekly`: usable right now, its hours on its day, and days until it next runs. */
+  live?: boolean;
+  hours?: string;
+  in_days?: number;
 }
 
 export interface CartOffers {
@@ -100,6 +104,8 @@ export interface CartOffers {
   shipping: ShippingProgress;
   coupon: AppliedCoupon | null;
   available: OfferCard[];
+  /** Once-a-week coupons for the whole week, today's first. Missing on older servers. */
+  weekly?: OfferCard[];
   discount: number;
   total: number;
 }

@@ -54,6 +54,7 @@ class OfferService
      *   shipping    progress to free shipping
      *   coupon      the coupon sent in, applied or with the reason it wasn't, or null
      *   available   featured coupons, each with how far the cart is from its minimum
+     *   weekly      featured once-a-week coupons for the whole week, today's first (checkout)
      *   discount    milestone + coupon, in rupees
      *   total       subtotal − discount (shipping is worked out at checkout)
      */
@@ -81,6 +82,7 @@ class OfferService
             'shipping'  => $this->shipping($subtotal, $allFree),
             'coupon'    => $applied,
             'available' => $this->available($lines, $categories),
+            'weekly'    => $this->weekly($lines, $categories),
             'discount'  => round($discount, 2),
             'total'     => round($subtotal - $discount, 2),
         ];
@@ -317,18 +319,58 @@ class OfferService
     /** Featured live coupons, each with how far these lines are from its minimum. */
     private function available(array $lines, array $categories): array
     {
-        return array_map(function (array $card) use ($lines, $categories) {
-            $promo = $this->live()->firstWhere('promo_id', $card['id']);
-            $amount = $this->eligibleAmount($promo, $lines, $categories);
-            $short = max(0, (float) $promo->promo_minimum_purchase - $amount);
+        return array_map(
+            fn (array $card) => $this->cartCard($this->live()->firstWhere('promo_id', $card['id']), $lines, $categories),
+            $this->list(),
+        );
+    }
 
-            return $card + [
-                'eligible' => $amount > 0 && $short <= 0,
-                'short_by' => round($short, 2),
-                // What it would take off this cart right now.
-                'saves'    => $amount > 0 && $short <= 0 ? $this->couponDiscount($promo, $amount) : 0.0,
-            ];
-        }, $this->list());
+    /** A coupon's card with how far these lines are from its minimum. */
+    private function cartCard(ArPromos $promo, array $lines, array $categories): array
+    {
+        $amount = $this->eligibleAmount($promo, $lines, $categories);
+        $short = max(0, (float) $promo->promo_minimum_purchase - $amount);
+
+        return $this->card($promo) + [
+            'eligible' => $amount > 0 && $short <= 0,
+            'short_by' => round($short, 2),
+            // What it would take off this cart right now.
+            'saves'    => $amount > 0 && $short <= 0 ? $this->couponDiscount($promo, $amount) : 0.0,
+        ];
+    }
+
+    /**
+     * Every featured once-a-week coupon, whatever day it runs — the ones usable
+     * now first, then by how soon they come round. `live` says whether it works
+     * right now and `hours` when it does on its day; coupon() still refuses the
+     * code outside them.
+     */
+    private function weekly(array $lines, array $categories): array
+    {
+        $now = Carbon::now();
+
+        return ArPromos::where('promo_status', 1)
+            ->where('promo_featured', 1)
+            ->where('promo_type', 1)
+            ->orderByDesc('promo_id')
+            ->get()
+            ->filter(fn (ArPromos $p) => in_array($p->promo_week_day, Carbon::getDays(), true))
+            ->map(function (ArPromos $p) use ($lines, $categories, $now) {
+                $from = Carbon::parse($p->promo_valid_from);
+                $to = Carbon::parse($p->promo_valid_to);
+                $days = (array_search($p->promo_week_day, Carbon::getDays(), true) - $now->dayOfWeek + 7) % 7;
+                if ($days === 0 && $now->format('H:i:s') > $to->format('H:i:s')) {
+                    $days = 7; // today's hours are over — next week
+                }
+
+                return $this->cartCard($p, $lines, $categories) + [
+                    'live'    => $this->isLive($p, $now),
+                    'hours'   => $from->format('g:i A') . ' – ' . $to->format('g:i A'),
+                    'in_days' => $days,
+                ];
+            })
+            ->sortBy('in_days')
+            ->values()->all();
     }
 
     /** A coupon as the storefront lists it. */

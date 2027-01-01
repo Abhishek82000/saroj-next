@@ -12,7 +12,8 @@ import { cartImage } from "@/lib/cart";
  *   <CartProgress>  the cart-milestone bar when a milestone offer is running,
  *                   otherwise the free-shipping bar.
  *   <CouponBox>     the applied coupon, a code field, and the featured coupons
- *                   with how far the cart is from each.
+ *                   with how far the cart is from each. `weekly` (checkout)
+ *                   lists the week's coupons in the open, above the rest.
  *
  * Both read `offers` from useCartPrice (POST /api/cart/price). Until that
  * answers, the shipping bar runs on the local estimate (site.freeShippingOver).
@@ -164,12 +165,15 @@ function useApplyCoupon() {
   return { apply, busy, error, clearError: () => setError(null) };
 }
 
-export function CouponBox({ offers, compact = false }: { offers: CartOffers | null; compact?: boolean }) {
+export function CouponBox({ offers, compact = false, weekly = false }: { offers: CartOffers | null; compact?: boolean; weekly?: boolean }) {
   const { coupon, setCoupon, say } = useStore();
   const { apply, busy, error, clearError } = useApplyCoupon();
   const [code, setCode] = useState("");
   const current = offers?.coupon ?? null;
-  const list = offers?.available ?? [];
+  const available = offers?.available ?? [];
+  /* Older servers send no `weekly`: today's weekly coupons are then in `available`. */
+  const week = weekly ? offers?.weekly ?? available.filter((o) => o.weekday) : [];
+  const list = weekly ? available.filter((o) => !o.weekday) : available;
 
   const remove = () => { setCoupon(null); say("Coupon removed"); };
   const submit = async () => { if (await apply(code)) setCode(""); };
@@ -206,6 +210,15 @@ export function CouponBox({ offers, compact = false }: { offers: CartOffers | nu
       )}
       {error && <em className="st-co__err" role="alert">{error}</em>}
 
+      {week.length > 0 && (
+        <>
+          <h3 className="st-cp__h">Weekly coupons</h3>
+          <ul className="st-cp__list">
+            {week.map((o) => <CouponCard key={o.id} o={o} on={coupon?.toUpperCase() === o.code.toUpperCase()} busy={busy} apply={apply} />)}
+          </ul>
+        </>
+      )}
+
       {cards && (compact
         ? <details className="st-cp__more"><summary>{list.length} {list.length === 1 ? "offer" : "offers"} available <Icon name="down" size={13} /></summary>{cards}</details>
         : <><h3 className="st-cp__h">Available offers</h3>{cards}</>)}
@@ -215,25 +228,28 @@ export function CouponBox({ offers, compact = false }: { offers: CartOffers | nu
 
 function CouponCard({ o, on, busy, apply }: { o: OfferCard; on: boolean; busy: boolean; apply: (code: string) => Promise<boolean> }) {
   const short = o.short_by ?? 0;
+  /* A weekly coupon outside its day or hours: shown, but not usable yet. */
+  const waiting = o.live === false;
+  const off = waiting || o.eligible === false;
   const terms = [
     o.min_purchase ? `On orders over ${inrExact(o.min_purchase)}` : null,
     o.first_order ? "First order only" : null,
-    o.weekday ? `${o.weekday}s only` : null,
+    o.weekday ? `${o.weekday}s only${o.hours ? `, ${o.hours}` : ""}` : null,
     o.cashback ? "Cashback" : null,
   ].filter(Boolean).join(" · ");
 
   return (
-    <li className={`st-cp__card${on ? " on" : ""}${o.eligible === false ? " off" : ""}`}>
+    <li className={`st-cp__card${on ? " on" : ""}${off ? " off" : ""}`}>
       <div>
         <code>{o.code}</code>
         <b>{o.headline}</b>
         {o.description && <p>{o.description}</p>}
         {terms && <small>{terms}</small>}
-        {!on && short > 0 && <small className="st-cp__short">Add {inrExact(short)} more to use this</small>}
-        {!on && o.eligible && !!o.saves && <small className="st-cp__save">Saves {inrExact(o.saves)} on this cart</small>}
+        {!on && !waiting && short > 0 && <small className="st-cp__short">Add {inrExact(short)} more to use this</small>}
+        {!on && !waiting && o.eligible && !!o.saves && <small className="st-cp__save">Saves {inrExact(o.saves)} on this cart</small>}
       </div>
-      <button type="button" className="st-cp__btn" disabled={on || busy || o.eligible === false} onClick={() => apply(o.code)}>
-        {on ? "Applied" : "Apply"}
+      <button type="button" className="st-cp__btn" disabled={on || busy || off} onClick={() => apply(o.code)}>
+        {on ? "Applied" : waiting ? (o.in_days === 0 ? "Later today" : o.in_days === 1 ? "Tomorrow" : `On ${o.weekday}`) : "Apply"}
       </button>
     </li>
   );
